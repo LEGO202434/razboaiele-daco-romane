@@ -47,7 +47,7 @@ async function buildFilm(canvas, tierName, extraTasks = []) {
   const modules = [];
   const tasks = [
     async () => { await Promise.all(['500 1em "Cormorant Garamond"', 'italic 500 1em "Cormorant Garamond"', '400 1em "Source Sans 3"'].map((f) => document.fonts.load(f, 'ăâîșț'))); },
-    async () => { stage = new Stage(canvas, tierName); ctx.stage = stage; ctx.tier = stage.tier; stage.resize(innerWidth, innerHeight); },
+    async () => { stage = new Stage(canvas, tierName); ctx.stage = stage; ctx.tier = stage.tier; stage.resize(canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight); },
   ];
   SCENES.forEach((S) => tasks.push(async () => {
     const scene = new S.Scene(ctx);
@@ -94,7 +94,11 @@ async function filmMode() {
   else tween.progress(st.progress); // refresh mid-page: jump, don't replay
   window.film = { seek, get p() { return proxy.p; }, stage, film };
 
-  addEventListener('resize', () => { stage.resize(innerWidth, innerHeight); });
+  // size from the canvas's real box (not the window): catches late layout, scrollbars, mobile toolbars, zoom
+  const fit = () => { const c = stage.renderer.domElement, w = c.clientWidth, h = c.clientHeight; if (w && h && (w !== stage.size.w || h !== stage.size.h)) stage.resize(w, h); };
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage.renderer.domElement);
+  addEventListener('resize', fit);
+  fit();
   addEventListener('pointermove', (e) => {
     if (draco) draco.scene.cursor.set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
   }, { passive: true });
