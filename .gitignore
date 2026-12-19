@@ -1,0 +1,5 @@
+node_modules/
+data/
+/vp*.png
+/reduced.png
+.claude/settings.local.json

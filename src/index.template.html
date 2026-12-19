@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ro" class="no-js" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Războaiele daco-romane (101–102 și 105–106)</title>
+<meta name="claude:search" content="Un film 3D interactiv, derulat cu scroll, despre războaiele dintre daci și romani din 101–102 și 105–106, urmat de o lecție pentru elevi. Scene în bronz, piatră și foc: steagul draco, Sarmizegetusa Regia, podul de la Drobeta, Columna lui Traian. Include cronologie, dicționar, cărți cu curiozități și un test de 10 întrebări. History lesson, scrollytelling site, Dacian Wars.">
+<meta name="description" content="Un film interactiv și o lecție despre războaiele dintre daci și romani, 101–102 și 105–106: Decebal, Traian, podul de la Drobeta, Columna lui Traian și provincia Dacia.">
+<meta name="theme-color" content="#0B0A09">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#lectie">Sari direct la lecție</a>
+
+<div class="loader" role="status" aria-live="polite">
+  <svg class="loader__spiral" viewBox="0 0 200 200" aria-hidden="true"><path d="{{SPIRAL}}" fill="none" stroke="#E0B252" stroke-width="1.4" stroke-linecap="round"/></svg>
+  <p class="loader__label">Se pregătește filmul… <span class="loader__pct">0%</span></p>
+</div>
+
+<header class="top">
+  <a class="brand" href="#top" translate="no">Războaiele <em>daco-romane</em></a>
+  <button type="button" class="sound magnetic" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound__wave" d="M16 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M18.6 6c2 1.6 3 3.6 3 6s-1 4.4-3 6"/></svg><span>Sunet <span class="sound__state">oprit</span></span></button>
+</header>
+
+<a class="jump magnetic" href="#lectie">Sari la lecție</a>
+
+<main id="top">
+  <h1 class="sr-only">Războaiele daco-romane (101–102 și 105–106)</h1>
+  <div id="film" class="film">
+    <div class="stage" data-theme="night">
+      <canvas class="gl" aria-hidden="true"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="captions"></div>
+      <p class="hint" aria-hidden="true"><span>Derulează</span><i></i></p>
+    </div>
+  </div>
+
+  <div id="stills" class="stills" hidden>{{STILLS}}</div>
+
+  <div id="lectie" class="learn" tabindex="-1">{{LEARN}}</div>
+</main>
+
+<footer class="foot">
+  <p>Un proiect educațional pentru elevi. Textele sunt verificate în surse istorice; imaginile sunt originale.</p>
+  <p><a href="pagini/index.html">Enciclopedia (pagini noi)</a> · <a href="#top">Înapoi la început</a></p>
+</footer>
+
+<noscript><style>.loader,.film,.jump,.sound{display:none!important}.stills{display:block!important}</style></noscript>
+<script src="js/app.js"></script>
+</body>
+</html>
