@@ -46,3 +46,8 @@ Ca să ștergi toate rezultatele: oprește serverul și șterge folderul `data/`
 - `tools/`: testele automate. Ele verifică funcționarea prin `file://`, contrastul și capturile.
 - `research.md`: sursele pentru fiecare afirmație istorică.
 - `review.md`: notele pe scene.
+
+
+## Online (GitHub Pages)
+
+Site-ul este online la https://lego202434.github.io/razboaiele-daco-romane/ . Acolo nu există server, așa că rezultatele testului se salvează în browser (localStorage), doar pe dispozitivul elevului. Pentru un clasament comun al clasei, pornește serverul cu `npm start`.
