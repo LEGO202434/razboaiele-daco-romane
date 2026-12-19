@@ -169,6 +169,25 @@ em { font-style: italic; }
 .hub__none { padding: 3rem var(--pad); font-size: 1.3rem; }
 .card[hidden], .hub__g[hidden] { display: none; }
 
+/* Pașaportul dacic */
+.pass { margin: 0 var(--pad) clamp(1.5rem, 3vw, 2.5rem); padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid rgba(224, 178, 82, 0.35); border-radius: 4px; background: linear-gradient(135deg, rgba(224, 178, 82, 0.1), rgba(24, 33, 27, 0.6)); }
+.pass__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; }
+.pass h2 { font-size: clamp(2rem, 4vw, 3rem); } .pass h2 em { color: var(--gold); }
+.pass__rank { color: var(--gold); font: italic 500 1.6rem/1.2 var(--serif); }
+.pass__sum { margin-top: 0.5rem; color: #d8cfbf; }
+.pass__bar { height: 8px; margin: 1rem 0 1.25rem; background: rgba(233, 225, 211, 0.12); border-radius: 999px; overflow: hidden; }
+.pass__bar i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: linear-gradient(90deg, var(--bronze), var(--gold)); transition: width 0.8s var(--ease); }
+.pass__badges { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 0.6rem; }
+.pass__badges li { padding: 0.75rem 0.9rem; border: 1px dashed rgba(233, 225, 211, 0.3); border-radius: 4px; }
+.pass__badges li.is-on { border: 1px solid var(--gold); background: rgba(224, 178, 82, 0.14); }
+.pass__badges li.is-on b::before { content: "★ "; color: var(--gold); }
+.pass__badges b { display: block; font: 500 1.3rem/1.15 var(--serif); }
+.pass__badges small { display: block; margin-top: 0.25rem; font-size: 0.95rem; color: #cfc4b2; }
+.pass__note { margin-top: 1rem; font-size: 1rem; color: #bfb39e; }
+.pass__reset { margin-left: 0.5rem; min-height: 44px; padding: 0.4rem 0.9rem; background: none; border: 1px solid rgba(224, 178, 82, 0.4); border-radius: 999px; color: var(--marble); font: inherit; font-size: 1rem; cursor: pointer; }
+.card.is-read .card__a { border-color: rgba(224, 178, 82, 0.45); }
+.card__m[data-done]:not([data-done=""])::after { content: " · " attr(data-done); color: var(--gold); }
+
 /* interactive tools: big timeline, map, people, glossary */
 .btl { list-style: none; padding: 0; margin-top: 1.5rem; }
 .btl__f { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }

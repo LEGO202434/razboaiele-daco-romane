@@ -2,6 +2,13 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 document.documentElement.classList.add('js');
+// Pașaportul dacic: progress saved only in this browser (no server, no account)
+const PK = 'dacia-pasaport';
+const prog = (() => { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch { return {}; } })();
+prog.read = prog.read || {}; prog.quiz = prog.quiz || {};
+const saveProg = () => { try { localStorage.setItem(PK, JSON.stringify(prog)); } catch { /* private mode: progress just isn't kept */ } };
+const slugOf = (href) => decodeURIComponent(href.split('/').pop().split('#')[0].replace(/\.html$/, '')) || 'index';
+const slug = slugOf(location.pathname);
 const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 // reveal helper: anything whose top has entered the viewport is shown (catches fast scrolls / jumps)
@@ -51,6 +58,11 @@ $$('[data-quiz]').forEach((qz) => {
       if (!ok) b.classList.add('is-wrong');
       const why = $('.mq__why', q); why.hidden = false; why.textContent = (ok ? 'Corect. ' : 'Nu chiar. ') + why.textContent;
       done++; if (ok) right++;
+      if (done === qs.length) {
+        const best = prog.quiz[slug];
+        if (!best || right / qs.length >= best[0] / best[1]) prog.quiz[slug] = [right, qs.length];
+        prog.read[slug] = 1; saveProg();
+      }
       if (done === qs.length) out.textContent = `Ai răspuns corect la ${right} din ${qs.length}. ${right === qs.length ? 'Excelent!' : right >= qs.length / 2 ? 'Bine! Recitește ce ți-a scăpat.' : 'Mai citește o dată pagina și încearcă din nou.'}`;
     }));
   });
@@ -105,4 +117,44 @@ const gf = $('.gls__f');
 if (gf) {
   const rows = $$('.gls > div');
   gf.addEventListener('input', () => { const q = fold(gf.value.trim()); rows.forEach((r) => { r.hidden = q && !fold(r.textContent).includes(q); }); });
+}
+
+// mark a page as read once its sources list is reached
+const srcs = $('.srcs');
+if (srcs && slug !== 'index' && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { prog.read[slug] = 1; saveProg(); io.disconnect(); } });
+  io.observe(srcs);
+}
+
+// hub: passport with ranks and badges
+const pass = $('.pass');
+if (pass) {
+  const RANKS = [[0, 'Călător la Dunăre'], [3, 'Comatus, pletosul curajos'], [8, 'Pileatus, purtător de căciulă'], [15, 'Tarabostes, nobil dac'], [24, 'Mare preot al lui Zalmoxis'], [Infinity, 'Rege al Daciei']];
+  const BADGES = { oameni: 'Sfetnicul regilor', razboaie: 'Veteran de la Tapae', locuri: 'Ucenicul lui Apolodor', armate: 'Purtătorul de draco', daci: 'Păzitorul aurului', dacia: 'Cetățean al Ulpiei', unelte: 'Cronicarul Columnei' };
+  const keyOf = (c) => slugOf($('a', c).getAttribute('href'));
+  const passed = (k) => !prog.quiz[k] || prog.quiz[k][0] * 2 >= prog.quiz[k][1];
+  const draw = () => {
+    const cards = $$('.card');
+    const total = cards.length, read = cards.filter((c) => prog.read[keyOf(c)]).length;
+    cards.forEach((c) => { const k = keyOf(c), q = prog.quiz[k]; c.classList.toggle('is-read', !!prog.read[k]); $('.card__m', c).dataset.done = prog.read[k] ? (q ? `✓ citit · test ${q[0]}/${q[1]}` : '✓ citit') : ''; });
+    let rank = RANKS[0][1];
+    for (const [n, name] of RANKS) if (read >= Math.min(n, total)) rank = name;
+    const quizzes = Object.values(prog.quiz), perfect = quizzes.filter(([r, t]) => r === t).length;
+    $('.pass__rank', pass).textContent = rank;
+    $('.pass__sum', pass).textContent = `Ai citit ${read} din ${total} de pagini și ai rezolvat ${quizzes.length === 1 ? "un test" : quizzes.length + " teste"} (${perfect} fără nicio greșeală).`;
+    pass.style.setProperty('--p', total ? read / total : 0);
+    const list = [];
+    $$('.hub__g').forEach((g) => {
+      const ks = $$('.card', g).map(keyOf);
+      list.push([BADGES[g.id] || g.id, ks.length > 0 && ks.every((k) => prog.read[k] && passed(k)), `Citește toate paginile din „${$('h2', g).textContent}” și treci testele.`]);
+    });
+    const fin = prog.quiz['test-final'];
+    list.push(['Dacicus', !!fin && fin[0] === fin[1], 'Răspunde corect la toate întrebările din Testul final.']);
+    list.push(['Optimus, cel mai bun', total > 0 && perfect >= total, 'Fă fără greșeală mini-testul de pe fiecare pagină.']);
+    const ul = $('.pass__badges', pass); ul.replaceChildren();
+    list.forEach(([name, ok, how]) => { const li = document.createElement('li'); if (ok) li.className = 'is-on'; const b = document.createElement('b'); b.textContent = name; const sm = document.createElement('small'); sm.textContent = ok ? 'Câștigată!' : how; li.append(b, sm); ul.appendChild(li); });
+    pass.hidden = false;
+  };
+  $('.pass__reset', pass).addEventListener('click', () => { if (window.confirm('Ștergi tot progresul salvat în acest browser?')) { prog.read = {}; prog.quiz = {}; saveProg(); draw(); } });
+  draw();
 }

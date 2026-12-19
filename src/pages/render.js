@@ -135,6 +135,13 @@ export function hubHTML(all) {
   </form>
   <nav class="chips" aria-label="Categorii">${CATS.filter((c) => all.some((p) => p.cat === c.id)).map((c) => `<a href="#${c.id}">${esc(c.name)}</a>`).join('')}</nav>
 </header>
+<section class="pass" aria-labelledby="pass-h" hidden>
+  <div class="pass__head"><h2 id="pass-h">Pașaportul <em>dacic</em></h2><p>Rangul tău: <strong class="pass__rank"></strong></p></div>
+  <p class="pass__sum"></p>
+  <div class="pass__bar" aria-hidden="true"><i></i></div>
+  <ul class="pass__badges"></ul>
+  <p class="pass__note">Progresul se salvează automat, doar în acest browser. Nu ai nevoie de cont. <button type="button" class="pass__reset">Ia-o de la capăt</button></p>
+</section>
 ${groups}
 <p class="hub__none" hidden>Nicio pagină nu se potrivește. Încearcă alt cuvânt.</p>
 </main>
