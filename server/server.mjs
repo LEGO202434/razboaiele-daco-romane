@@ -15,7 +15,7 @@ const db = openDb(path.join(ROOT, 'data', 'site.db'));
 
 // ---------------------------------------------------------------- static files (only the site's own folders)
 const PUBLIC = ['index.html', 'css/', 'js/', 'assets/', 'pagini/'];
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json' };
 
 function serveStatic(req, res, urlPath) {
   let rel = decodeURIComponent(urlPath).replace(/^\/+/, '') || 'index.html';

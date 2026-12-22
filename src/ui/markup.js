@@ -1,32 +1,24 @@
 // HTML string builders. Used at build time (Node) to prerender real text into index.html.
-import { film, lessonHTML, lessonToc, timeline, compare, glossary, facts, quiz, recap, sources, causes, stops, frieze, fallbackAlt } from '../data/content.js';
-import { stillArt } from './stillart.js';
+import { story, lessonHTML, lessonToc, timeline, compare, glossary, facts, quiz, recap, sources, causes } from '../data/content.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const title = (parts) => parts.map(([t, it]) => (it ? `<em>${esc(t)}</em>` : esc(t))).join('');
+const relief = (k, cls = '') => `<img ${cls ? `class="${cls}" ` : ''}src="assets/art/${k}.webp" width="960" height="720" alt="" loading="lazy" decoding="async">`;
 
-export function stillsHTML() {
-  return film.map((s, i) => {
-    let body = '';
-    s.beats.forEach((b) => {
-      if (b.cause !== undefined) { const c = causes[b.cause]; body += `<p><strong>${esc(c.title)}</strong> <span class="tag tag--${c.tag === 'Sigur' ? 'sure' : 'debated'}">${c.tag}</span><br>${esc(c.text)}</p>`; }
-      else if (b.stop !== undefined) { const c = stops[b.stop]; body += `<p><strong>${esc(c.title)}.</strong> ${esc(c.text)}${c.note ? ` <span class="note">${esc(c.note)}</span>` : ''}</p>`; }
-      else if (b.frieze) { body += `<ol class="still__frieze">${frieze.map((f) => `<li><strong>${esc(f.title)}.</strong> ${esc(f.text)}</li>`).join('')}</ol>`; }
-      else body += b.text.map((t) => `<p>${esc(t)}</p>`).join('');
-    });
-    if (s.labels) body += `<ul class="still__labels">${s.labels.map((l) => `<li><strong>${esc(l.title)}.</strong> ${esc(l.text)}</li>`).join('')}</ul>`;
-    return `<section class="still still--${s.theme}" data-id="${s.id}" aria-labelledby="still-${s.id}">
-      <figure class="still__art" data-art="${s.id}">${stillArt(s.id)}<figcaption class="sr-only">${esc(fallbackAlt[s.id])}</figcaption></figure>
-      <div class="still__text">
-        <p class="still__n" aria-hidden="true">${String(i + 1).padStart(2, '0')} / ${String(film.length).padStart(2, '0')}</p>
-        <h2 class="still__title" id="still-${s.id}">${title(s.title)}</h2>
-        ${body}
-      </div>
-    </section>`;
-  }).join('');
+export function storyHTML() {
+  const why = `<section class="why" aria-labelledby="why-h">
+    <h2 id="why-h">De ce a început războiul?</h2>
+    <dl>${causes.map((c) => `<div><dt>${esc(c.title)} <span class="tag tag--${c.tag === 'Sigur' ? 'sure' : 'debated'}">${c.tag}</span></dt><dd>${esc(c.text)}</dd></div>`).join('')}</dl>
+  </section>`;
+  return story.map((s, i) => `<section class="scene" data-id="${s.id}" data-focus="${s.focus}" aria-labelledby="sc-${s.id}">
+    <figure class="scene__stone"><img src="assets/relief/${s.id}.webp" width="1700" height="780" alt="${esc(s.alt)}" loading="${i ? 'lazy' : 'eager'}" decoding="async" style="object-position:${Math.round(Math.min(1, Math.max(0, (s.focus - 0.5) * 1.7 + 0.5)) * 100)}% 100%"></figure>
+    <div class="scene__text">
+      <p class="scene__year">${esc(s.year)}</p>
+      <div><h2 id="sc-${s.id}">${esc(s.title)}</h2>${s.text.map((t) => `<p>${esc(t)}</p>`).join('')}<p><a class="scene__more" href="${s.more[0]}">${esc(s.more[1])}</a></p></div>
+    </div>
+  </section>${i === 0 ? why : ''}`).join('');
 }
 
-export function learnHTML(enc = []) {
+export function learnHTML(enc) {
   const tl = timeline.map((e, i) => `<li style="--x:${e.x}"><button type="button" class="tl__dot" data-i="${i}" aria-pressed="${i === 0}" aria-controls="tl-detail"${i ? ' tabindex="-1"' : ''}><span class="tl__year">${esc(e.year)}</span><span class="tl__name">${esc(e.title)}</span></button></li>`).join('');
   const cmpRows = (side) => compare.rows.map((r) => `<div class="cmp__row"><dt>${esc(r[0])}</dt><dd>${esc(side === 'l' ? r[1] : r[2])}</dd></div>`).join('');
   const quizQ = quiz.map((q, i) => {
@@ -46,7 +38,7 @@ export function learnHTML(enc = []) {
 
 <section class="learn__intro" aria-labelledby="learn-h">
   <h2 id="learn-h">Lecția, pe <em>îndelete</em></h2>
-  <p>Filmul s-a terminat. Aici găsești totul scris, cu calm: lecția, o cronologie, un dicționar, curiozități verificate și un test.</p>
+  <p>Aici găsești totul scris, cu calm: lecția, o cronologie, un dicționar, curiozități verificate și un test.</p>
 </section>
 
 <section id="lectia" class="lesson" aria-labelledby="lectia-h">
@@ -66,8 +58,8 @@ export function learnHTML(enc = []) {
 <section id="fata-in-fata" class="cmp" aria-labelledby="cmp-h">
   <header class="sec-head"><h2 id="cmp-h">Decebal și <em>Traian</em></h2><p>Trage de mâner ca să vezi mai bine una dintre părți. Pe telefon sau cu tastatura, folosește cursorul de sub tabel.</p></header>
   <div class="cmp__stage" style="--split:50%">
-    <div class="cmp__side cmp__side--l"><p class="cmp__role">${esc(compare.left.role)}</p><h3>${esc(compare.left.name)}</h3><dl>${cmpRows('l')}</dl></div>
-    <div class="cmp__side cmp__side--r"><p class="cmp__role">${esc(compare.right.role)}</p><h3>${esc(compare.right.name)}</h3><dl>${cmpRows('r')}</dl></div>
+    <div class="cmp__side cmp__side--l"><p class="cmp__role">${esc(compare.left.role)}</p>${relief('king', 'cmp__art')}<h3>${esc(compare.left.name)}</h3><dl>${cmpRows('l')}</dl></div>
+    <div class="cmp__side cmp__side--r"><p class="cmp__role">${esc(compare.right.role)}</p>${relief('emperor', 'cmp__art')}<h3>${esc(compare.right.name)}</h3><dl>${cmpRows('r')}</dl></div>
     <div class="cmp__handle" aria-hidden="true"><span></span></div>
   </div>
   <label class="cmp__range"><span>Echilibru între Decebal și Traian</span><input type="range" min="15" max="85" value="50" step="1"></label>
@@ -82,7 +74,7 @@ export function learnHTML(enc = []) {
 
 <section id="stiai-ca" class="facts" aria-labelledby="facts-h">
   <header class="sec-head"><h2 id="facts-h">Știai <em>că…?</em></h2><p>Șase lucruri verificate. Apasă pe o carte ca s-o întorci.</p></header>
-  <ul class="facts__grid">${facts.map((f, i) => `<li class="fact fact--${f.size}"><button type="button" class="fact__btn" aria-pressed="false"><span class="fact__face fact__front"><span class="fact__k" aria-hidden="true">${i + 1}</span><span class="fact__t">${esc(f.front)}</span><span class="fact__hint">Întoarce</span></span><span class="fact__face fact__back">${esc(f.back)}</span></button></li>`).join('')}</ul>
+  <ul class="facts__grid">${facts.map((f, i) => `<li class="fact fact--${f.size}"><button type="button" class="fact__btn" aria-pressed="false"><span class="fact__face fact__front">${relief(f.art, 'fact__art')}<span class="fact__k" aria-hidden="true">${i + 1}</span><span class="fact__t">${esc(f.front)}</span><span class="fact__hint">Întoarce</span></span><span class="fact__face fact__back">${esc(f.back)}</span></button></li>`).join('')}</ul>
 </section>
 
 <section id="test" class="quiz" aria-labelledby="quiz-h">
@@ -111,8 +103,8 @@ export function learnHTML(enc = []) {
 </section>
 
 <section id="enciclopedie" class="enc" aria-labelledby="enc-h">
-  <header class="sec-head"><h2 id="enc-h">Mergi <em>mai departe</em></h2><p>${enc.length} de pagini verificate despre oameni, bătălii, cetăți, credințe și provincia romană. Fiecare are un mini-test.</p></header>
-  <ul class="enc__list">${enc.map((p) => `<li><a href="pagini/${p.slug}.html"><span>${esc(p.kicker)}</span><b>${esc(p.title)}</b></a></li>`).join('')}</ul>
+  <header class="sec-head"><h2 id="enc-h">Mergi <em>mai departe</em></h2><p>${enc.pages.length} de pagini verificate despre oameni, bătălii, cetăți, credințe și provincia romană. Fiecare are un mini-test.</p></header>
+  <ul class="enc__list">${enc.pages.map((p) => `<li><a href="pagini/${p.slug}.html">${enc.art(p.art)}<span>${esc(p.kicker)}</span><b>${esc(p.title)}</b></a></li>`).join('')}</ul>
   <p><a class="btn btn--primary" href="pagini/index.html">Deschide enciclopedia</a></p>
 </section>
 
@@ -126,9 +118,9 @@ export function learnHTML(enc = []) {
   <ol class="src__list">${sources.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ol>
   <h3>Imagini, fonturi și cod</h3>
   <ul class="src__credits">
-    <li>Toate imaginile și scenele 3D sunt originale, generate în cod (Three.js, canvas, SVG). Reliefurile de pe friză sunt desene noi, nu copii ale Columnei.</li>
+    <li>Toate reliefurile sunt originale, sculptate în cod și luminate în browser (WebGL). Sunt inspirate de stilul Columnei lui Traian, dar nu copiază nicio scenă de pe ea și nu sunt fotografii.</li>
     <li>Fonturi: Cormorant Garamond și Source Sans 3, licență SIL Open Font License.</li>
-    <li>Biblioteci: three.js (licență MIT) și GSAP cu ScrollTrigger (licență standard GSAP, gratuită).</li>
+    <li>Site-ul nu folosește nicio bibliotecă externă în browser.</li>
     <li>Sunetul ambiental este generat în browser, nu este o înregistrare.</li>
   </ul>
 </section>`;

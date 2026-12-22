@@ -1,16 +1,4 @@
-// Small extras: magnetic buttons, cursor light, ambient sound generated in code (off by default).
-
-export function initMagnetic(reduced) {
-  if (reduced || !matchMedia('(pointer: fine)').matches) return;
-  document.querySelectorAll('.magnetic').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) * 0.25, y = (e.clientY - r.top - r.height / 2) * 0.3;
-      el.style.transform = `translate(${x}px, ${y}px)`;
-    });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-  });
-}
+// Small extras: cursor light, ambient sound generated in code (off by default).
 
 export function initCursorLight(reduced) {
   if (reduced || !matchMedia('(pointer: fine)').matches) return;
@@ -25,7 +13,7 @@ export function initCursorLight(reduced) {
   }, { passive: true });
 }
 
-// Ambient: filtered noise (wind) + a soft low drone; a deeper rumble during the war scenes.
+// Ambient: filtered noise (wind) + a soft low drone; a deeper rumble during the siege scene.
 export class Ambient {
   constructor(btn) {
     this.btn = btn; this.on = false; this.ctx = null; this.mood = 0;

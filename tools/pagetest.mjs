@@ -9,7 +9,7 @@ const slugs = (process.argv[3] || 'index').split(',');
 const widths = (process.argv[4] || '1440').split(',').map(Number);
 const all = slugs[0] === 'all' ? fs.readdirSync(root + 'pagini').filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5)) : slugs;
 const shoot = !process.argv.includes('--noshot');
-const browser = await puppeteer.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: 'new' });
+const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new' });
 const page = await browser.newPage();
 const logs = [];
 page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) logs.push(m.type() + ': ' + m.text()); });
@@ -32,6 +32,7 @@ for (const w of widths) {
     if (broken.length) issues.push('broken links: ' + [...new Set(broken)].join(', '));
     if (r.missingIds.length) issues.push('missing anchors: ' + r.missingIds.join(', '));
     if (r.overflow > 1) issues.push('horizontal overflow ' + r.overflow + 'px');
+    const noimg = await page.evaluate(() => [...document.images].filter((i) => i.complete && !i.naturalWidth).length); if (noimg) issues.push(noimg + ' broken images');
     if (r.h1 !== 1) issues.push('h1 count ' + r.h1);
     if (r.small) issues.push(r.small + ' small text nodes');
     if (logs.length) issues.push(logs.join(' | '));

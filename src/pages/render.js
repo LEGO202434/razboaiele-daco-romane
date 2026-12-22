@@ -1,5 +1,5 @@
 // Build-time renderer for the encyclopedia pages (pagini/*.html). Pure string templates.
-import { art } from './art.js';
+import { picture } from './art.js';
 import { PLACES, project, DANUBE, CARPATHIANS, COAST, PROVINCE, MURES, OLT } from './geo.js';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -36,7 +36,7 @@ const head = (title, desc, depth = '../') => `<!doctype html>
 <header class="pt">
   <a class="pt__brand" href="${depth}index.html" translate="no">Războaiele <em>daco-romane</em></a>
   <nav class="pt__nav" aria-label="Navigare principală">
-    <a href="${depth}index.html">Film</a>
+    <a href="../index.html#poveste">Povestea</a>
     <a href="${depth}index.html#lectie">Lecția</a>
     <a href="index.html"${depth === '../' ? '' : ''}>Enciclopedia</a>
   </nav>
@@ -52,7 +52,7 @@ const foot = (depth = '../') => `<footer class="pf">
 
 const card = (p, extra = '') => `<li class="card rv" data-cat="${p.cat}" data-q="${esc((p.title + ' ' + p.summary + ' ' + (p.tags || []).join(' ')).toLowerCase())}">
   <a href="${p.slug}.html" class="card__a">
-    <span class="card__art">${art(p.art)}</span>
+    <span class="card__art">${picture(p.art)}</span>
     <span class="card__body"><span class="card__k">${esc(p.kicker)}</span><span class="card__t">${p.h1Short || esc(p.title)}</span><span class="card__s">${esc(p.summary)}</span><span class="card__m">${minutes(p)} min de citit${extra}</span></span>
   </a>
 </li>`;
@@ -90,7 +90,7 @@ export function pageHTML(p, all, i) {
     <p class="ph__lede">${p.lede}</p>
     <p class="ph__meta"><span>${minutes(p)} min de citit</span><span>Pentru clasele V–X</span></p>
   </div>
-  <div class="ph__art" aria-hidden="true">${art(p.art)}</div>
+  <div class="ph__art" aria-hidden="true">${picture(p.art)}</div>
   ${p.stats ? `<dl class="ph__stats">${p.stats.map(([k, v]) => `<div><dt>${esc(v)}</dt><dd>${esc(k)}</dd></div>`).join('')}</dl>` : ''}
 </header>
 <div class="pb">
@@ -124,10 +124,10 @@ export function hubHTML(all) {
   return `${head('Enciclopedia războaielor daco-romane', 'Peste ' + all.length + ' de pagini verificate despre daci, romani, Decebal, Traian, cetăți, monumente și provincia Dacia.')}
 <main id="continut" tabindex="-1">
 <header class="hub__hero">
-  <div class="hub__art" aria-hidden="true">${art('column')}</div>
+  <div class="hub__art" aria-hidden="true">${picture('column')}</div>
   <p class="ph__k">${all.length} pagini · aproximativ ${String(Math.round(total / 100) * 100).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')} de cuvinte</p>
   <h1>Enciclopedia <em>dacică</em></h1>
-  <p class="ph__lede">Tot ce n-a încăput în film: oameni, bătălii, cetăți, credințe, aur și provincia romană. Fiecare fapt este verificat în cel puțin două surse.</p>
+  <p class="ph__lede">Tot ce n-a încăput în poveste: oameni, bătălii, cetăți, credințe, aur și provincia romană. Fiecare fapt este verificat în cel puțin două surse.</p>
   <form class="find" role="search" onsubmit="return false">
     <label for="find-q" class="sr-only">Caută în enciclopedie</label>
     <input id="find-q" type="search" placeholder="Caută: Decebal, pod, aur, Zalmoxis…" autocomplete="off" spellcheck="false">

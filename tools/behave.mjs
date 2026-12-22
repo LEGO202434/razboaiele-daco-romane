@@ -1,9 +1,9 @@
-// Behaviour tests over file:// in installed Edge. Usage: node tools/behave.mjs <screenshot-dir>
+// Behaviour tests over file:// in installed Chrome. Usage: node tools/behave.mjs <screenshot-dir>
 import puppeteer from 'puppeteer-core';
 import path from 'node:path';
 const out = process.argv[2] || '.';
 const URL = 'file:///E:/claude/razboaiele-daco-romane/index.html';
-const browser = await puppeteer.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: 'new', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
+const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
 const results = [];
 const ok = (name, pass, info = '') => { results.push(`${pass ? 'PASS' : 'FAIL'}  ${name}${info ? '  — ' + info : ''}`); };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -16,67 +16,35 @@ async function open(vp, query = '', media) {
   await page.setViewport(vp);
   if (media) await page.emulateMediaFeatures(media);
   await page.goto(URL + query);
-  await page.waitForFunction(() => (window.film && window.film.seek) || document.documentElement.classList.contains('is-stills'), { timeout: 90000 });
+  await page.waitForFunction((q) => q.includes('nogl') || document.documentElement.classList.contains('is-lit'), { timeout: 30000 }, query);
   await wait(800);
   return { page, logs };
 }
 
-// 1. fast scroll forward and back
-{
+// 1. opening and story: scroll through, every frieze gets lit, wheel is native, resize keeps the stone undistorted
+async function story() {
   const { page, logs } = await open({ width: 1440, height: 900 });
-  const H = await page.evaluate(() => document.querySelector('#film').offsetHeight - innerHeight);
-  for (let y = 0; y <= H; y += H / 12) { await page.evaluate((y) => scrollTo(0, y), y); await wait(60); }
-  await wait(1500);
-  const pEnd = await page.evaluate(() => film.p);
-  for (let y = H; y >= 0; y -= H / 12) { await page.evaluate((y) => scrollTo(0, y), y); await wait(60); }
-  await wait(1500);
-  const pStart = await page.evaluate(() => film.p);
-  const cap = await page.evaluate(() => [...document.querySelectorAll('.cap.is-on')].map((c) => c.dataset.id).join(','));
-  ok('fast scroll forward reaches the end', pEnd > 0.98, 'p=' + pEnd.toFixed(3));
-  ok('fast scroll back rewinds to the start', pStart < 0.01, 'p=' + pStart.toFixed(3) + ' captions on: ' + cap);
-  ok('hero caption visible again after rewind', cap === 'hero', cap);
-  // 2. scroll speed is native (never hijacked): wheel moves the page immediately
-  await page.mouse.move(700, 450);
-  const y0 = await page.evaluate(() => scrollY);
-  await page.mouse.wheel({ deltaY: 600 }); await wait(250);
-  const y1 = await page.evaluate(() => scrollY);
-  ok('wheel scroll is native (not trapped)', y1 - y0 >= 500, `moved ${y1 - y0}px`);
-  // 3. resize mid-film
-  await page.evaluate(() => film.seek(0.45)); await wait(500);
-  await page.setViewport({ width: 900, height: 1000 }); await wait(800);
-  await page.setViewport({ width: 1440, height: 900 }); await wait(800);
-  const pr = await page.evaluate(() => film.p);
-  ok('resize keeps the film position', Math.abs(pr - 0.45) < 0.03, 'p=' + pr.toFixed(3));
-  ok('no console errors (desktop run)', logs.length === 0, logs.join(' | '));
-  await page.close();
+  await page.mouse.move(700, 450); const y0 = await page.evaluate(() => scrollY); await page.mouse.wheel({ deltaY: 600 }); await wait(250);
+  const y1 = await page.evaluate(() => scrollY); ok('wheel scroll is native (not trapped)', y1 - y0 >= 500, `moved ${y1 - y0}px`);
+  for (const id of ['regat', 'dunare', 'tapae', 'pace', 'pod', 'asediu', 'dupa']) { await page.evaluate((i) => document.querySelector(`[data-id=${i}]`).scrollIntoView({ behavior: 'instant' }), id); await page.waitForSelector(`[data-id=${id}] .scene__gl.is-on`, { timeout: 8000 }).catch(() => {}); }
+  const lit = await page.evaluate(() => [...document.querySelectorAll('.scene__gl.is-on')].length); ok('all 7 friezes are lit live', lit === 7, String(lit));
+  const box = () => page.evaluate(() => [...document.querySelectorAll('canvas')].every((c) => Math.abs(c.width / c.height - c.clientWidth / c.clientHeight) < 0.02));
+  await page.setViewport({ width: 900, height: 1000 }); await wait(500); const a = await box(); await page.setViewport({ width: 1440, height: 900 }); await wait(500); ok('canvases keep their proportions on resize', a && (await box()));
+  ok('no console errors (story)', logs.length === 0, logs.join(' | ')); await page.close();
 }
 
-// 4. refresh mid-page jumps straight to the right scene
-{
-  const { page, logs } = await open({ width: 1440, height: 900 });
-  await page.evaluate(() => film.seek(0.62)); await wait(600);
-  await page.reload();
-  await page.waitForFunction(() => window.film && window.film.seek, { timeout: 90000 });
-  await wait(400);
-  const p = await page.evaluate(() => film.p);
-  const cap = await page.evaluate(() => [...document.querySelectorAll('.cap.is-on')].map((c) => c.dataset.id).join(','));
-  ok('refresh mid-page restores position without replaying', p > 0.55 && p < 0.7, `p=${p.toFixed(3)} caption=${cap}`);
-  ok('no console errors (reload)', logs.length === 0, logs.join(' | '));
-  await page.close();
-}
-
-// 5. keyboard: tab order, skip link, "Sari la lecție", quiz by keyboard
-{
+// 2. keyboard: tab order, skip link, quiz by keyboard
+async function keyboard() {
   const { page } = await open({ width: 1440, height: 900 });
   const order = [];
   for (let i = 0; i < 6; i++) { await page.keyboard.press('Tab'); order.push(await page.evaluate(() => { const a = document.activeElement; return (a.textContent || a.getAttribute('aria-label') || a.tagName).trim().replace(/\s+/g, ' ').slice(0, 28); })); }
-  ok('tab order starts with skip link, brand, sound, jump', /Sari direct/.test(order[0]), order.join(' → '));
+  ok('tab order starts with skip link', /Sari direct/.test(order[0]), order.join(' → '));
   const vis = await page.evaluate(() => { const a = document.activeElement; const s = getComputedStyle(a); return s.outlineStyle + ' ' + s.outlineWidth; });
   ok('focused element shows a visible outline', !/none/.test(vis), vis);
-  await page.evaluate(() => document.querySelector('.jump').focus());
+  await page.evaluate(() => document.querySelector('.go--quiet').focus());
   await page.keyboard.press('Enter'); await wait(1200);
   const top = await page.evaluate(() => document.querySelector('#lectie').getBoundingClientRect().top);
-  ok('"Sari la lecție" jumps to the lesson', Math.abs(top) < 120, 'lesson top at ' + top.toFixed(0) + 'px');
+  ok('"Direct la lecție" jumps to the lesson', Math.abs(top) < 120, 'lesson top at ' + top.toFixed(0) + 'px');
   // timeline arrows
   await page.evaluate(() => document.querySelector('.tl__dot').focus());
   await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
@@ -108,41 +76,26 @@ async function open(vp, query = '', media) {
   await page.close();
 }
 
-// 6. responsive: no horizontal overflow, headlines fit, screenshots
-for (const vp of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
-  const { page, logs } = await open(vp);
-  let worst = '';
-  for (const p of [0.03, 0.2, 0.35, 0.47, 0.58, 0.68, 0.8, 0.88, 0.95]) {
-    await page.evaluate((p) => film.seek(p), p); await wait(1300);
-    const bad = await page.evaluate(() => [...document.querySelectorAll('.cap.is-on .cap__title .w')].filter((w) => w.getBoundingClientRect().right > innerWidth + 1).map((w) => w.textContent));
-    if (bad.length) worst += `p${p}:${bad.join('/')} `;
-    if ([0.03, 0.35, 0.58, 0.88].includes(p)) await page.screenshot({ path: path.join(out, `vp${vp.width}_${p}.png`) });
-  }
-  const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  await page.evaluate(() => document.querySelector('#lectie').scrollIntoView()); await wait(300);
-  const over2 = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  const lw = await page.evaluate(() => [...document.querySelectorAll('.learn h2, .still__title')].filter((h) => h.scrollWidth > h.clientWidth + 2).map((h) => h.textContent.slice(0, 20)));
-  ok(`${vp.width}px: no horizontal overflow`, over <= 0 && over2 <= 0, `${over}/${over2}`);
-  ok(`${vp.width}px: film headlines fit the screen`, !worst, worst);
-  ok(`${vp.width}px: learning headings fit`, lw.length === 0, lw.join(','));
-  ok(`${vp.width}px: body text ≥ 18px in lesson`, await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.lesson__body p')).fontSize) >= 18));
-  ok(`${vp.width}px: no console errors`, logs.length === 0, logs.join(' | '));
-  await page.close();
+// 3. responsive: no overflow, headings fit
+async function responsive(vp) {
+  const { page, logs } = await open(vp), w = vp.width;
+  ok(`${w}px: no horizontal overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const fit = await page.evaluate(() => [...document.querySelectorAll('.hero__title span, h2, .scene__year')].filter((h) => h.getBoundingClientRect().right > innerWidth + 1).map((h) => h.textContent)); ok(`${w}px: headings fit`, !fit.length, fit.join(','));
+  const cta = await page.evaluate(() => document.querySelector('.go').getBoundingClientRect().bottom <= innerHeight); ok(`${w}px: the start button is visible without scrolling`, cta);
+  ok(`${w}px: body text ≥ 18px`, await page.evaluate(() => [...document.querySelectorAll('.lesson__body p, .scene__text p, .hero__lead')].every((p) => parseFloat(getComputedStyle(p).fontSize) >= 18)));
+  ok(`${w}px: no console errors`, logs.length === 0, logs.join(' | ')); await page.close();
 }
 
-// 7. reduced motion (real media query) and no WebGL
-{
+// 4. reduced motion, and no WebGL at all
+async function fallbacks() {
   const { page, logs } = await open({ width: 1440, height: 900 }, '', [{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-  await page.waitForFunction(() => document.querySelectorAll('.still__art img').length === 9, { timeout: 90000 }).catch(() => {});
-  const r = await page.evaluate(() => ({ stills: document.documentElement.classList.contains('is-stills'), imgs: document.querySelectorAll('.still__art img').length, film: document.querySelector('#film').hidden, text: document.querySelectorAll('.still__text p').length }));
-  ok('reduced motion: film replaced by still scenes with all text', r.stills && r.film && r.imgs === 9 && r.text > 20, JSON.stringify(r));
-  await page.screenshot({ path: path.join(out, 'reduced.png') });
-  ok('no console errors (reduced)', logs.length === 0, logs.join(' | '));
-  await page.close();
-  const n = await open({ width: 1440, height: 900 }, '?nowebgl=1');
-  ok('no WebGL: designed SVG stills shown', await n.page.evaluate(() => document.querySelectorAll('.still__art svg').length === 9));
-  await n.page.close();
+  const shot = () => page.screenshot({ clip: { x: 0, y: 70, width: 1440, height: 450 }, encoding: 'base64' }); const a = await shot(); await wait(700); ok('reduced motion: the light stands still', a === (await shot())); ok('no console errors (reduced)', logs.length === 0, logs.join(' | ')); await page.close();
+  const p = await browser.newPage(); await p.setViewport({ width: 1440, height: 900 }); await p.evaluateOnNewDocument(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...r) { return /webgl/.test(t) ? null : g.call(this, t, ...r); }; });
+  await p.goto(URL); await wait(1200); const r = await p.evaluate(() => ({ img: getComputedStyle(document.querySelector('.hero__art img')).opacity, title: getComputedStyle(document.querySelector('.hero__title')).color, w: document.querySelector('.hero__art img').naturalWidth }));
+  ok('no WebGL: picture and gold title are shown', r.img === '1' && r.w === 2700 && r.title === 'rgb(224, 178, 82)', JSON.stringify(r)); await p.screenshot({ path: path.join(out, 'nogl.png') }); await p.close();
 }
 
+await Promise.all([story(), keyboard(), fallbacks(), ...[[390, 844], [360, 640], [768, 1024], [1440, 900], [1920, 1080], [2560, 1080], [844, 390]].map(([width, height]) => responsive({ width, height }))]);
 await browser.close();
 console.log(results.join('\n'));
+if (results.some((r) => r.startsWith('FAIL'))) process.exit(1);

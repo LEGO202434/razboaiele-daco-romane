@@ -19,28 +19,11 @@ await esbuild.build({
 });
 fs.copyFileSync(r('src/pages.css'), r('css/pages.css'));
 
-// Dacian-style double spiral for the loader
-function spiral() {
-  const pts = [];
-  const turns = 3.2, n = 260;
-  for (let i = 0; i <= n; i++) { // inward from left coil
-    const t = i / n, a = t * turns * Math.PI * 2, rr = 44 * (1 - t) + 3;
-    pts.push([62 + Math.cos(a + Math.PI) * rr, 100 + Math.sin(a + Math.PI) * rr]);
-  }
-  const L = pts.reverse();
-  const R = [];
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, a = t * turns * Math.PI * 2, rr = 44 * t + 3;
-    R.push([138 + Math.cos(a) * rr, 100 + Math.sin(a) * rr]);
-  }
-  const all = [...L, ...R];
-  return 'M' + all.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L');
-}
-
 const { pages: encPages } = await import(pathToFileURL(r('src/pages/content/index.js')).href + '?t=' + Date.now());
-const { learnHTML, stillsHTML } = await import(pathToFileURL(r('src/ui/markup.js')).href + '?t=' + Date.now());
+const { picture } = await import(pathToFileURL(r('src/pages/art.js')).href);
+const { learnHTML, storyHTML } = await import(pathToFileURL(r('src/ui/markup.js')).href + '?t=' + Date.now());
 let html = fs.readFileSync(r('src/index.template.html'), 'utf8');
-html = html.replace('{{LEARN}}', learnHTML(encPages)).replace('{{STILLS}}', stillsHTML()).replace('{{SPIRAL}}', spiral());
+html = html.replace('{{LEARN}}', () => learnHTML({ pages: encPages, art: (k) => picture(k, 'assets/art/') })).replace('{{STORY}}', storyHTML);
 fs.writeFileSync(r('index.html'), html);
 // Encyclopedia pages
 {

@@ -7,7 +7,7 @@ const MOCSY = 'https://mek.oszk.hu/03400/03407/html/10.html';
 
 export const oameni = [
   {
-    slug: 'burebista', cat: 'oameni', art: 'king', title: 'Burebista',
+    slug: 'burebista', cat: 'oameni', art: 'burebista', title: 'Burebista',
     kicker: 'Rege al geto-dacilor · c. 82–44 î.Hr.', h1: 'Burebista, „primul și cel mai <em>mare</em>”',
     summary: 'Regele care a unit triburile geto-dacice, de care s-a temut chiar Iulius Cezar.',
     tags: ['rege', 'burebista', 'deceneu', 'cezar', 'dionysopolis', 'vin', 'unire'],

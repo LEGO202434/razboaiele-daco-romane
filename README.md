@@ -1,10 +1,10 @@
 # Războaiele daco-romane (101–102 și 105–106)
 
-Un film 3D derulat cu scroll, urmat de o lecție completă pentru elevi.
+O poveste în reliefuri de piatră pe care le luminezi cu o torță, urmată de o lecție completă pentru elevi și de o enciclopedie cu 31 de pagini.
 
 ## Două feluri de a-l deschide
 
-**1. Doar site-ul (fără server):** dublu-clic pe `index.html`. Merge filmul, lecția și testul, dar rezultatele testului nu se salvează.
+**1. Doar site-ul (fără server):** dublu-clic pe `index.html`. Merg povestea, lecția și testul. Rezultatele testului se salvează doar în browserul acela.
 
 **2. Cu back end și bază de date:** pe calculator, în acest folder, rulează:
 
@@ -24,7 +24,7 @@ Ai nevoie doar de Node.js 22.5 sau mai nou. Nu trebuie instalat nimic altceva: b
 
 | Parte | Unde | Ce face |
 |---|---|---|
-| Front end | `index.html`, `css/`, `js/app.js` (cod sursă în `src/`) | Filmul 3D, lecția, testul, clasamentul |
+| Front end | `index.html`, `css/`, `js/app.js` (cod sursă în `src/`) | Povestea, lecția, testul, clasamentul |
 | Back end | `server/server.mjs` | Servește site-ul și API-ul `/api/…` |
 | Bază de date | `server/db.mjs` → fișierul `data/site.db` | Tabelele `results` (nume, scor, dată) și `answers` (fiecare răspuns) |
 
@@ -42,8 +42,10 @@ Ca să ștergi toate rezultatele: oprește serverul și șterge folderul `data/`
 
 ## Pentru dezvoltare
 
+- `node tools/relief/bake.mjs [nume|all]`: „sculptează” din nou reliefurile (scenele sunt în `tools/relief/scenes.mjs` și `art.mjs`). Are nevoie de Python cu Pillow.
+- `arhiva/film-3d/`: copia vechiului film 3D. Dublu-clic pe `index.html` de acolo. Codul complet este la eticheta git `film-3d`.
 - `npm run build`: reconstruiește `js/app.js`, `css/style.css` și `index.html` din `src/`.
-- `tools/`: testele automate. Ele verifică funcționarea prin `file://`, contrastul și capturile.
+- `tools/`: testele automate. Ele verifică funcționarea prin `file://`, contrastul și capturile (au nevoie de Google Chrome).
 - `research.md`: sursele pentru fiecare afirmație istorică.
 - `review.md`: notele pe scene.
 

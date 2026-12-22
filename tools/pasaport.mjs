@@ -1,6 +1,6 @@
 // Pașaportul dacic: read a page + pass its quiz, then the hub must show progress, the card mark and the passport.
 import puppeteer from 'puppeteer-core';
-const b = await puppeteer.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: 'new' });
+const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new' });
 const p = await b.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
 const base = 'file:///E:/claude/razboaiele-daco-romane/pagini/';
 await p.goto(base + 'decebal.html');

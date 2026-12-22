@@ -45,7 +45,7 @@ em { font-style: italic; }
 .ph__meta { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .ph__meta span { font-size: 1rem; padding: 0.35rem 0.8rem; border: 1px solid rgba(224, 178, 82, 0.35); border-radius: 999px; color: #d8cfbf; }
 .ph__art { aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(224, 178, 82, 0.25); outline: 1px solid rgba(224, 178, 82, 0.28); outline-offset: 10px; }
-.ph__art svg { width: 100%; height: 100%; }
+.ph__art svg, .ph__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ph__stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1px; margin: 1rem 0 0; background: rgba(224, 178, 82, 0.2); border: 1px solid rgba(224, 178, 82, 0.2); }
 .ph__stats div { background: var(--night); padding: 1.1rem 1.2rem; }
 .ph__stats dt { font: 500 clamp(2.2rem, 4vw, 3.2rem)/1 var(--serif); color: var(--gold); font-variant-numeric: lining-nums; }
@@ -125,8 +125,8 @@ em { font-style: italic; }
 .card__a { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: var(--night-2); border: 1px solid rgba(224, 178, 82, 0.16); border-radius: 4px; overflow: hidden; transition: transform 0.45s var(--ease), border-color 0.3s, box-shadow 0.45s var(--ease); }
 .card__a:hover { transform: translateY(-4px); border-color: rgba(224, 178, 82, 0.55); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); }
 .card__art { display: block; aspect-ratio: 16 / 9; overflow: hidden; }
-.card__art svg { width: 100%; height: 100%; transition: transform 0.9s var(--ease); }
-.card__a:hover .card__art svg { transform: scale(1.06); }
+.card__art svg, .card__art img { display: block; object-fit: cover; object-position: 50% 30%; width: 100%; height: 100%; transition: transform 0.9s var(--ease); }
+.card__a:hover .card__art :is(svg, img) { transform: scale(1.06); }
 .card__body { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.1rem 1.2rem 1.3rem; flex: 1; }
 .card__k { font-size: 0.95rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 600; font-variant-numeric: lining-nums; }
 .card__t { font: 500 1.9rem/1.05 var(--serif); }
@@ -149,8 +149,9 @@ em { font-style: italic; }
 
 /* hub */
 .hub__hero { position: relative; padding: clamp(3rem, 9vw, 8rem) var(--pad) clamp(2.5rem, 5vw, 4rem); overflow: hidden; isolation: isolate; }
-.hub__art { position: absolute; inset: 0 0 0 45%; z-index: -1; opacity: 0.45; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
-.hub__art svg { width: 100%; height: 100%; }
+.hub__art { position: absolute; inset: 0 0 0 45%; z-index: -1; opacity: 0.36; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+@media (max-width: 860px) { .hub__art { opacity: 0.18; } }
+.hub__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hub__hero h1 { font-size: clamp(3.5rem, 11vw, 11rem); line-height: 0.98; letter-spacing: -0.025em; }
 .hub__hero h1 em { color: var(--gold); }
 .find { margin-top: 2rem; max-width: 36rem; }
@@ -234,7 +235,7 @@ em { font-style: italic; }
   .ph h1, .ph__lede, .ph__k, .ph__meta { animation: rise 1.1s var(--ease) both; }
   .ph__lede { animation-delay: 0.12s; } .ph__meta { animation-delay: 0.2s; }
   .ph__art { animation: artIn 1.4s var(--ease) both; }
-  .ph__art svg { animation: drift 24s ease-in-out infinite alternate; }
+  .ph__art :is(svg, img) { animation: drift 24s ease-in-out infinite alternate; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
 @keyframes artIn { from { opacity: 0; transform: scale(0.96); } }

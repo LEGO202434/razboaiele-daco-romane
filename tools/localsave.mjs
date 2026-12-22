@@ -1,6 +1,6 @@
 // file:// = no server: answer quiz, save twice, expect on-device board with 2 rows and ranks.
 import puppeteer from 'puppeteer-core';
-const b = await puppeteer.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: 'new' });
+const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new' });
 const p = await b.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
 await p.goto('file:///E:/claude/razboaiele-daco-romane/index.html?reduced=1#test');
 await new Promise((r) => setTimeout(r, 2500));
