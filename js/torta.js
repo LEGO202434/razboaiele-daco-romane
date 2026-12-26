@@ -1,58 +1,43 @@
-// Torta de pe pagina principala.
-// Fiecare sculptura are 3 poze identice, una luminata din stanga, una din mijloc si una din dreapta.
-// Poza din mijloc se vede mereu, iar pe celelalte le fac mai vizibile cand torta ajunge in partea lor.
+// Lumina de pe sculpturi.
+// Fiecare sculptura are 3 poze puse una peste alta: luminata din mijloc, din stanga si din dreapta.
+// Poza din mijloc se vede mereu, pe celelalte doua le fac mai vizibile sau mai transparente.
 
-const faraAnimatii = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sculpturi = document.querySelectorAll('.inceput-sculptura, .scena-sculptura');
 
-// x si y sunt intre 0 si 1 (0 = stanga sau sus, 1 = dreapta sau jos)
-function mutaTorta(sculptura, x, y) {
-  sculptura.querySelector('.lumina-stanga').style.opacity = Math.max(0, 1 - x * 2);
-  sculptura.querySelector('.lumina-dreapta').style.opacity = Math.max(0, x * 2 - 1);
-
+// x si y sunt in procente: x = 0 e in stanga, x = 100 e in dreapta
+function lumineaza(sculptura, x, y) {
+  const stanga = sculptura.querySelector('.lumina-stanga');
+  const dreapta = sculptura.querySelector('.lumina-dreapta');
   const umbra = sculptura.querySelector('.umbra');
-  umbra.style.setProperty('--x', x * 100 + '%');
-  umbra.style.setProperty('--y', y * 100 + '%');
-}
 
-function urmaresteMouseul(sculptura) {
-  sculptura.addEventListener('pointermove', function (e) {
-    const cutie = sculptura.getBoundingClientRect();
-    const x = (e.clientX - cutie.left) / cutie.width;
-    const y = (e.clientY - cutie.top) / cutie.height;
-    mutaTorta(sculptura, x, y);
-  });
-}
-
-// sculptura mare de la inceput
-const inceput = document.querySelector('.inceput-sculptura');
-urmaresteMouseul(inceput);
-mutaTorta(inceput, faraAnimatii ? 0.5 : 0, 0.3);
-if (!faraAnimatii) {
-  // torta intra din stanga si se opreste la mijloc
-  setTimeout(function () {
-    mutaTorta(inceput, 0.5, 0.3);
-  }, 400);
-}
-
-// scenele din poveste: lumina trece peste ele cand derulezi pagina
-const scene = document.querySelectorAll('.scena-sculptura');
-
-function lumineazaScenele() {
-  for (const scena of scene) {
-    const cutie = scena.getBoundingClientRect();
-    const seVede = cutie.bottom > 0 && cutie.top < innerHeight;
-    if (seVede) {
-      const x = 1 - cutie.bottom / (innerHeight + cutie.height);
-      mutaTorta(scena, x, 0.3);
-    }
+  if (x < 50) {
+    stanga.style.opacity = 1 - x / 50;
+    dreapta.style.opacity = 0;
+  } else {
+    stanga.style.opacity = 0;
+    dreapta.style.opacity = x / 50 - 1;
   }
+
+  // mut si cercul de lumina (e facut in style.css, la .umbra)
+  umbra.style.setProperty('--x', x + '%');
+  umbra.style.setProperty('--y', y + '%');
 }
 
-for (const scena of scene) {
-  urmaresteMouseul(scena);
-  mutaTorta(scena, 0.5, 0.3);
-}
-if (!faraAnimatii) {
-  addEventListener('scroll', lumineazaScenele);
-  lumineazaScenele();
-}
+// cand misti mouse-ul sau degetul, lumina vine dupa el
+sculpturi.forEach(function (sculptura) {
+  sculptura.addEventListener('pointermove', function (e) {
+    const x = (e.offsetX / sculptura.offsetWidth) * 100;
+    const y = (e.offsetY / sculptura.offsetHeight) * 100;
+    lumineaza(sculptura, x, y);
+  });
+});
+
+// cand derulezi pagina, lumina trece peste sculpturi de la stanga la dreapta
+window.addEventListener('scroll', function () {
+  sculpturi.forEach(function (sculptura) {
+    const sus = sculptura.getBoundingClientRect().top;
+    if (sus > 0 && sus < window.innerHeight) {
+      lumineaza(sculptura, 100 - (sus / window.innerHeight) * 100, 30);
+    }
+  });
+});

@@ -307,7 +307,7 @@ body::after {
   touch-action: pan-y;
 }
 
-/* Cele 3 poze stau una peste alta. torta.js schimba opacitatea pozelor din stanga si din dreapta. */
+/* Cele 3 poze stau una peste alta. torta.js schimba cat de transparente sunt cele din stanga si din dreapta. */
 .inceput-sculptura img, .scena-sculptura img {
   position: absolute;
   inset: 0;
@@ -320,6 +320,17 @@ body::after {
 .lumina-stanga, .lumina-dreapta {
   opacity: 0;
   transition: opacity 0.5s;
+}
+
+/* la deschiderea paginii lumina vine din stanga */
+.inceput .lumina-stanga {
+  animation: aprinde 2s;
+}
+
+@keyframes aprinde {
+  from {
+    opacity: 1;
+  }
 }
 
 /* intuneric peste tot, mai putin in jurul tortei (--x si --y vin din torta.js) */
@@ -1581,6 +1592,7 @@ body::after {
 /* pentru cei care au oprit animatiile din setarile telefonului sau ale calculatorului */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
+    animation: none !important;
     transition: none !important;
   }
 }
