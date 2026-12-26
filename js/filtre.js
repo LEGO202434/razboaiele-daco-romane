@@ -1,6 +1,3 @@
-// Filtrele de pe paginile Cronologie si Glosar.
-
-// butoanele care aleg perioada
 const perioade = document.querySelectorAll('.perioade button');
 const evenimente = document.querySelectorAll('.evenimente li');
 
@@ -16,7 +13,6 @@ for (const buton of perioade) {
   });
 }
 
-// cautarea in glosar
 const cautaGlosar = document.querySelector('.glosar-cauta');
 if (cautaGlosar) {
   cautaGlosar.addEventListener('input', function () {

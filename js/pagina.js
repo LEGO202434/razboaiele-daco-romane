@@ -1,6 +1,3 @@
-// Codul comun pentru paginile din enciclopedie.
-
-// ---------- bara de sus arata cat ai citit, iar cuprinsul arata unde esti ----------
 const baraCitire = document.querySelector('.bara-citire i');
 const linkuriCuprins = document.querySelectorAll('.cuprins a');
 
@@ -9,7 +6,6 @@ function laDerulare() {
   const inaltime = pagina.scrollHeight - innerHeight;
   baraCitire.style.width = (scrollY / inaltime) * 100 + '%';
 
-  // sectiunea curenta e ultima care a trecut de primii 200 de pixeli ai ecranului
   let curent = null;
   for (const link of linkuriCuprins) {
     const sectiune = document.querySelector(link.getAttribute('href'));
@@ -19,7 +15,6 @@ function laDerulare() {
     link.classList.toggle('activ', link === curent);
   }
 
-  // am ajuns la surse, deci pagina a fost citita
   const surse = document.querySelector('.surse');
   if (surse && surse.getBoundingClientRect().top < innerHeight && !progres.read[numePagina]) {
     progres.read[numePagina] = 1;
@@ -29,7 +24,6 @@ function laDerulare() {
 addEventListener('scroll', laDerulare);
 laDerulare();
 
-// ---------- mini-testul de la sfarsitul paginii ----------
 const intrebariPagina = document.querySelectorAll('.mini-intrebare');
 let raspunse = 0;
 let corecte = 0;
@@ -65,7 +59,6 @@ function terminaMiniTestul() {
   if (corecte === raspunse) mesaj = 'Excelent!';
   document.querySelector('.mini-scor').textContent = 'Ai răspuns corect la ' + corecte + ' din ' + raspunse + '. ' + mesaj;
 
-  // pastrez doar cel mai bun rezultat
   const vechi = progres.quiz[numePagina];
   if (!vechi || corecte >= vechi[0]) {
     progres.quiz[numePagina] = [corecte, raspunse];

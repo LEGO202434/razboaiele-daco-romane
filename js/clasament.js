@@ -1,7 +1,3 @@
-// Clasamentul clasei.
-// Daca site-ul e pornit cu "npm start", rezultatele merg pe server, in baza de date.
-// Altfel le tin in localStorage, adica doar in browserul de pe acest dispozitiv.
-
 const formular = document.querySelector('.test-salveaza');
 const campNume = document.querySelector('#nume-elev');
 const mesajSalvare = document.querySelector('.test-salvat');
@@ -9,7 +5,6 @@ const listaClasament = document.querySelector('.clasament-lista');
 
 let areServer = false;
 
-// ---------- varianta fara server ----------
 function citesteLocal() {
   try {
     return JSON.parse(localStorage.getItem('dacia-rezultate')) || [];
@@ -20,14 +15,12 @@ function citesteLocal() {
 
 function salveazaLocal(nume, raspunsuri) {
   const rezultate = citesteLocal();
-  // 1 pentru raspuns bun, 0 pentru raspuns gresit
   const marks = raspunsuri.map((ales, i) => (ales === intrebari[i].corect ? 1 : 0));
   const score = marks.filter((m) => m === 1).length;
 
   rezultate.push({ name: nume, score: score, total: intrebari.length, marks: marks, created_at: new Date().toISOString() });
   localStorage.setItem('dacia-rezultate', JSON.stringify(rezultate));
 
-  // locul in clasament = cati au un scor cel putin la fel de bun (eu sunt ultimul venit)
   return rezultate.filter((r) => r.score >= score).length;
 }
 
@@ -53,10 +46,9 @@ function clasamentLocal() {
   };
 }
 
-// ---------- afisarea ----------
 function adauga(parinte, tag, text) {
   const element = document.createElement(tag);
-  element.textContent = text; // textContent, nu innerHTML, pentru ca numele e scris de utilizator
+  element.textContent = text;
   parinte.append(element);
   return element;
 }
@@ -88,7 +80,6 @@ async function arataClasamentul() {
   }
 }
 
-// ---------- salvarea, dupa ce se termina testul ----------
 let raspunsuriDeSalvat = [];
 
 function pregatesteSalvarea(raspunsuri) {
@@ -98,7 +89,7 @@ function pregatesteSalvarea(raspunsuri) {
 }
 
 formular.addEventListener('submit', async function (e) {
-  e.preventDefault(); // sa nu se reincarce pagina
+  e.preventDefault();
   const nume = campNume.value.trim();
   if (nume.length < 2) {
     mesajSalvare.textContent = 'Scrie un nume de cel puțin 2 litere.';
@@ -130,9 +121,8 @@ formular.addEventListener('submit', async function (e) {
   }
 });
 
-// ---------- la pornire verific daca exista server ----------
 async function pornesteClasamentul() {
-  const poateAveaServer = location.protocol === 'http:'; // GitHub Pages e pe https, iar fisierul pe file://
+  const poateAveaServer = location.protocol === 'http:';
   if (poateAveaServer) {
     try {
       const raspuns = await fetch('api/health');

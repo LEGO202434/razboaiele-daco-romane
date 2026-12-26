@@ -1,5 +1,3 @@
-// Intrebarile din test. "corect" e pozitia raspunsului bun in lista de variante (se numara de la 0).
-
 const intrebari = [
   {
     intrebare: 'Care împărat roman a cucerit Dacia lui Decebal?',
@@ -107,7 +105,6 @@ const intrebari = [
   },
 ];
 
-// serverul foloseste acelasi fisier ca sa calculeze scorul
 if (typeof module !== 'undefined') {
   module.exports = intrebari;
 }

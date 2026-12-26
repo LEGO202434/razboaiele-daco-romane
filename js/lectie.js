@@ -1,6 +1,3 @@
-// Partea cu lectia: meniul de sus, cronologia, comparatia, dictionarul, cartonasele si tiparirea.
-
-// ---------- meniul de sus isi schimba culoarea cand ajungi la lectie ----------
 const meniu = document.querySelector('.meniu');
 const lectie = document.querySelector('#lectie');
 
@@ -12,7 +9,6 @@ function coloreazaMeniul() {
 addEventListener('scroll', coloreazaMeniul);
 coloreazaMeniul();
 
-// ---------- cronologia: apesi pe un an si apare ce s-a intamplat ----------
 const ani = document.querySelectorAll('.cronologie-punct');
 const detalii = document.querySelector('#cronologie-detalii');
 
@@ -27,7 +23,6 @@ for (const an of ani) {
   });
 }
 
-// ---------- Decebal si Traian: cursorul mareste una dintre parti ----------
 const cursor = document.querySelector('.comparatie-cursor input');
 const comparatie = document.querySelector('.comparatie-tabel');
 
@@ -37,11 +32,9 @@ cursor.addEventListener('input', function () {
   comparatie.classList.toggle('doar-traian', cursor.value < 38);
 });
 
-// ---------- cautarea in dictionar ----------
 const cautare = document.querySelector('#cauta-termen');
 const termeni = document.querySelectorAll('.dictionar-termen');
 
-// "Şanţ" si "sant" trebuie sa fie la fel cand cautam
 function faraDiacritice(text) {
   return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
@@ -57,7 +50,6 @@ cautare.addEventListener('input', function () {
   document.querySelector('.dictionar-gol').hidden = gasite > 0;
 });
 
-// ---------- cartonasele "Stiai ca" se intorc la click ----------
 for (const cartonas of document.querySelectorAll('.cartonas-buton')) {
   cartonas.addEventListener('click', function () {
     const intors = cartonas.getAttribute('aria-pressed') === 'true';
@@ -65,7 +57,6 @@ for (const cartonas of document.querySelectorAll('.cartonas-buton')) {
   });
 }
 
-// ---------- tipareste doar recapitularea ----------
 document.querySelector('.recapitulare-tipar').addEventListener('click', function () {
   document.body.classList.add('doar-recapitularea');
   print();

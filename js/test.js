@@ -1,13 +1,11 @@
-// Testul de 10 intrebari. Intrebarile sunt in intrebari.js.
-
 const zonaIntrebare = document.querySelector('.test-intrebare');
 const butonUrmatoarea = document.querySelector('.test-urmatoarea');
 const zonaRezultat = document.querySelector('.test-rezultat');
 const bara = document.querySelector('.test-bara span');
 
-let nr = 0; // la ce intrebare suntem
+let nr = 0;
 let corecte = 0;
-let raspunsuri = []; // ce a ales elevul la fiecare intrebare
+let raspunsuri = [];
 
 function arataIntrebarea() {
   const q = intrebari[nr];
@@ -70,7 +68,7 @@ function arataRezultatul() {
   zonaIntrebare.hidden = true;
   butonUrmatoarea.hidden = true;
   zonaRezultat.hidden = false;
-  pregatesteSalvarea(raspunsuri); // functia e in clasament.js
+  pregatesteSalvarea(raspunsuri);
 }
 
 function incepeTestul() {

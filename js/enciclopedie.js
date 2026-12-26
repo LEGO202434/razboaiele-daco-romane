@@ -1,9 +1,6 @@
-// Pagina cu toate articolele: cautarea si pasaportul dacic.
-
 const carduri = document.querySelectorAll('.card');
 const categorii = document.querySelectorAll('.categorie');
 
-// ---------- cautarea ----------
 const cauta = document.querySelector('#cauta');
 
 cauta.addEventListener('input', function () {
@@ -14,7 +11,6 @@ cauta.addEventListener('input', function () {
     card.hidden = !faraDiacritice(card.dataset.cuvinte).includes(cuvant);
     if (!card.hidden) gasite++;
   }
-  // ascund si categoriile care au ramas goale
   for (const categorie of categorii) {
     categorie.hidden = categorie.querySelectorAll('.card:not([hidden])').length === 0;
   }
@@ -25,7 +21,6 @@ cauta.addEventListener('input', function () {
   document.querySelector('.cauta-nimic').hidden = gasite > 0;
 });
 
-// ---------- pasaportul ----------
 const ranguri = [
   { pagini: 0, nume: 'Călător la Dunăre' },
   { pagini: 3, nume: 'Comatus, pletosul curajos' },
@@ -35,7 +30,6 @@ const ranguri = [
   { pagini: carduri.length, nume: 'Rege al Daciei' },
 ];
 
-// o insigna pentru fiecare categorie (cheia e id-ul categoriei din HTML)
 const insigne = {
   oameni: 'Sfetnicul regilor',
   razboaie: 'Veteran de la Tapae',
@@ -63,7 +57,6 @@ function adaugaInsigna(nume, castigata, cum) {
 }
 
 function arataPasaportul() {
-  // cate pagini sunt citite si cate teste sunt perfecte
   let citite = 0;
   for (const card of carduri) {
     const pagina = numeCard(card);

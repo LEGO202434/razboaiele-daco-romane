@@ -1,5 +1,3 @@
-// Harta: apesi pe un loc si apar informatii despre el. Textele sunt in atributele data-... din HTML.
-
 const locuri = document.querySelectorAll('.loc');
 
 function alegeLocul(loc) {
@@ -18,7 +16,6 @@ for (const loc of locuri) {
   loc.addEventListener('click', function () {
     alegeLocul(loc);
   });
-  // locurile sunt desenate in SVG, deci Enter trebuie tratat separat
   loc.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') alegeLocul(loc);
   });

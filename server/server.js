@@ -1,5 +1,3 @@
-// Serverul site-ului. Pornire: npm start
-// Trimite paginile catre browser si salveaza rezultatele testului in baza de date.
 const http = require('http');
 const fs = require('fs');
 const os = require('os');
@@ -10,7 +8,6 @@ const intrebari = require('../js/intrebari.js');
 const PORT = 8765;
 const RADACINA = path.join(__dirname, '..');
 
-// doar fisierele astea pot fi vazute din browser (nu si baza de date)
 const PERMISE = ['index.html', 'css', 'js', 'imagini', 'pagini', 'arhiva'];
 
 const TIPURI = {
@@ -48,7 +45,6 @@ function trimiteFisier(res, adresa) {
   });
 }
 
-// nu ma bazez pe ce trimite browserul: verific numele si calculez scorul aici
 function salveazaRezultat(res, text) {
   let date;
   try {
@@ -74,7 +70,6 @@ function salveazaRezultat(res, text) {
   trimiteJson(res, 201, { rank: loc });
 }
 
-// cel mult 10 salvari pe minut de la acelasi calculator
 let salvari = {};
 setInterval(function () {
   salvari = {};
@@ -95,12 +90,11 @@ const server = http.createServer(function (req, res) {
       return;
     }
 
-    // corpul cererii vine pe bucati
     let text = '';
     req.setEncoding('utf8');
     req.on('data', function (bucata) {
       text += bucata;
-      if (text.length > 4000) req.destroy(); // un test normal are sub 200 de caractere
+      if (text.length > 4000) req.destroy();
     });
     req.on('end', function () {
       salveazaRezultat(res, text);
@@ -117,7 +111,6 @@ const server = http.createServer(function (req, res) {
 server.listen(PORT, function () {
   console.log('Site pornit: http://localhost:' + PORT);
 
-  // adresa pentru telefoanele de pe acelasi Wi-Fi
   for (const placa of Object.values(os.networkInterfaces()).flat()) {
     if (placa.family === 'IPv4' && !placa.internal) {
       console.log('De pe telefon: http://' + placa.address + ':' + PORT);

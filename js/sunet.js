@@ -1,13 +1,10 @@
-// Butonul de sunet. Vantul nu e o inregistrare: e zgomot la intamplare trecut printr-un filtru.
-
 const butonSunet = document.querySelector('.sunet');
-let volum = null; // se creeaza la primul click, browserul nu da voie mai devreme
+let volum = null;
 let pornit = false;
 
 function creeazaVantul() {
   const audio = new AudioContext();
 
-  // 4 secunde de zgomot care se repeta
   const zgomot = audio.createBuffer(1, audio.sampleRate * 4, audio.sampleRate);
   const valori = zgomot.getChannelData(0);
   let ultima = 0;
@@ -19,7 +16,6 @@ function creeazaVantul() {
   sursa.buffer = zgomot;
   sursa.loop = true;
 
-  // filtrul lasa sa treaca doar sunetele joase
   const filtru = audio.createBiquadFilter();
   filtru.type = 'lowpass';
   filtru.frequency.value = 500;
