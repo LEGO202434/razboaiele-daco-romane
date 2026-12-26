@@ -24,7 +24,7 @@ npm start
 - `pagini/`: articolele din enciclopedie
 - `css/style.css`: stilurile paginii principale
 - `css/pagini.css`: stilurile articolelor
-- `js/`: câte un fișier pentru fiecare lucru (torța, testul, clasamentul, pașaportul dacic)
+- `js/`: câte un fișier pentru fiecare lucru (testul, clasamentul, pașaportul dacic)
 - `imagini/`: sculpturile și ilustrațiile
 - `server/`: serverul și baza de date SQLite
 - `research.md` și `research/`: sursele pentru datele istorice
@@ -34,6 +34,6 @@ npm start
 
 În `js/intrebari.js` copiez o întrebare și îi schimb textul. `corect` e numărul variantei bune, numărat de la 0. Dacă există deja rezultate salvate, trebuie șters folderul `data`, pentru că ele au fost făcute cu întrebările vechi.
 
-## Cum merge torța
+## Cum merge lumina de pe sculpturi
 
-Fiecare sculptură are două poze puse una peste alta: una luminată din stânga și una din dreapta. Când miști mouse-ul spre dreapta, `js/torta.js` face poza de deasupra mai vizibilă, așa că par să se miște și umbrele.
+Fiecare sculptură are două poze puse una peste alta: una luminată din stânga și una din dreapta. Poza de deasupra apare și dispare încet, cu o animație din `css/style.css` (`plimba-lumina`), așa că par să se miște și umbrele.
