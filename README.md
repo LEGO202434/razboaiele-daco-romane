@@ -36,4 +36,4 @@ npm start
 
 ## Cum merge torța
 
-Fiecare sculptură are trei poze: una luminată din stânga, una din mijloc și una din dreapta. Ele stau una peste alta, iar `js/torta.js` le schimbă opacitatea după poziția mouse-ului. Așa par să se miște și umbrele.
+Fiecare sculptură are două poze puse una peste alta: una luminată din stânga și una din dreapta. Când miști mouse-ul spre dreapta, `js/torta.js` face poza de deasupra mai vizibilă, așa că par să se miște și umbrele.

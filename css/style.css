@@ -307,37 +307,34 @@ body::after {
   touch-action: pan-y;
 }
 
-/* Cele 3 poze stau una peste alta. torta.js schimba cat de transparente sunt cele din stanga si din dreapta. */
-.inceput-sculptura img, .scena-sculptura img {
+/* cele 2 poze stau una peste alta */
+.sculptura img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: var(--centru, 48%) 60%;
+  filter: contrast(1.3) sepia(0.2);
 }
 
-.lumina-stanga, .lumina-dreapta {
-  opacity: 0;
-  transition: opacity 0.5s;
+/* lumina se plimba singura, iar cand pui mouse-ul pe sculptura o misti tu (torta.js) */
+.lumina-dreapta {
+  opacity: 0.5;
+  animation: plimba-lumina 5s infinite alternate ease-in-out;
 }
 
-/* la deschiderea paginii lumina vine din stanga */
-.inceput .lumina-stanga {
-  animation: aprinde 2s;
+.sculptura:hover .lumina-dreapta {
+  animation: none;
 }
 
-@keyframes aprinde {
+@keyframes plimba-lumina {
   from {
+    opacity: 0;
+  }
+  to {
     opacity: 1;
   }
-}
-
-/* intuneric peste tot, mai putin in jurul tortei (--x si --y vin din torta.js) */
-.umbra {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at var(--x, 50%) var(--y, 30%), rgba(255, 200, 120, 0.16), transparent 30%, rgba(11, 10, 9, 0.72) 95%);
 }
 
 .inceput-titlu {
@@ -491,8 +488,12 @@ body::after {
 }
 
 /* asediul e singura scena cu lumina de foc */
-.foc .umbra {
-  background: radial-gradient(circle at var(--x, 50%) var(--y, 30%), rgba(255, 120, 40, 0.4), rgba(255, 90, 20, 0.12) 40%, rgba(11, 10, 9, 0.72) 95%);
+.foc .sculptura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ff9a55;
+  mix-blend-mode: multiply;
 }
 
 .foc .scena-an {
