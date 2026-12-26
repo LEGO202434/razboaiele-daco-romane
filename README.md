@@ -1,55 +1,39 @@
-# Războaiele daco-romane (101–102 și 105–106)
+# Războaiele daco-romane
 
-O poveste în reliefuri de piatră pe care le luminezi cu o torță, urmată de o lecție completă pentru elevi și de o enciclopedie cu 31 de pagini.
+Site despre războaiele dintre daci și romani (101–102 și 105–106), pentru elevi.
 
-## Două feluri de a-l deschide
+Online: https://lego202434.github.io/razboaiele-daco-romane/
 
-**1. Doar site-ul (fără server):** dublu-clic pe `index.html`. Merg povestea, lecția și testul. Rezultatele testului se salvează doar în browserul acela.
+Pe pagina principală sunt povestea în 7 scene, lecția, o cronologie, un dicționar și un test cu 10 întrebări. În folderul `pagini` mai sunt 31 de articole, fiecare cu un mini-test.
 
-**2. Cu back end și bază de date:** pe calculator, în acest folder, rulează:
+## Cum îl deschizi
+
+Dublu-clic pe `index.html`. Nu trebuie instalat nimic și merge și fără internet.
+
+Dacă vrei un clasament comun pentru toată clasa, ai nevoie de [Node.js](https://nodejs.org) 22.5 sau mai nou. Deschide un terminal în folderul proiectului și scrie:
 
 ```
 npm start
 ```
 
-Apoi deschide adresa afișată:
-- pe calculator: `http://localhost:8765`
-- pe telefon (același Wi‑Fi): adresa `http://192.168…:8765` afișată de server
+În terminal apar două adrese: una pentru calculator și una pentru telefoanele de pe același Wi-Fi. Fără server, rezultatele la test se salvează doar în browserul fiecăruia.
 
-Elevii își pot salva rezultatul la test cu numele lor, iar secțiunea **Clasamentul clasei** arată primele 10 rezultate, media clasei și cea mai grea întrebare. Oprești serverul cu `Ctrl+C`.
+## Ce e în fiecare folder
 
-Ai nevoie doar de Node.js 22.5 sau mai nou. Nu trebuie instalat nimic altceva: baza de date SQLite e inclusă în Node.
+- `index.html`: pagina principală
+- `pagini/`: articolele din enciclopedie
+- `css/style.css`: stilurile paginii principale
+- `css/pagini.css`: stilurile articolelor
+- `js/`: câte un fișier pentru fiecare lucru (torța, testul, clasamentul, pașaportul dacic)
+- `imagini/`: sculpturile și ilustrațiile
+- `server/`: serverul și baza de date SQLite
+- `research.md` și `research/`: sursele pentru datele istorice
+- `arhiva/film-3d/`: prima versiune a începutului, un film 3D
 
-## Cum e făcut
+## Cum adaug o întrebare la test
 
-| Parte | Unde | Ce face |
-|---|---|---|
-| Front end | `index.html`, `css/`, `js/app.js` (cod sursă în `src/`) | Povestea, lecția, testul, clasamentul |
-| Back end | `server/server.mjs` | Servește site-ul și API-ul `/api/…` |
-| Bază de date | `server/db.mjs` → fișierul `data/site.db` | Tabelele `results` (nume, scor, dată) și `answers` (fiecare răspuns) |
+În `js/intrebari.js` copiez o întrebare și îi schimb textul. `corect` e numărul variantei bune, numărat de la 0. Dacă există deja rezultate salvate, trebuie șters folderul `data`, pentru că ele au fost făcute cu întrebările vechi.
 
-API:
-- `GET /api/health`: arată dacă serverul merge.
-- `POST /api/results` cu `{ "name": "Ana", "answers": [10 numere] }`: salvează un rezultat. Scorul îl calculează serverul, nu browserul.
-- `GET /api/results?limit=10`: întoarce clasamentul și statisticile.
+## Cum merge torța
 
-Protecții:
-- nume validate (2–40 de caractere);
-- maximum 10 salvări pe minut de la aceeași adresă;
-- serverul livrează doar fișierele site-ului, nu și codul sau baza de date.
-
-Ca să ștergi toate rezultatele: oprește serverul și șterge folderul `data/`.
-
-## Pentru dezvoltare
-
-- `node tools/relief/bake.mjs [nume|all]`: „sculptează” din nou reliefurile (scenele sunt în `tools/relief/scenes.mjs` și `art.mjs`). Are nevoie de Python cu Pillow.
-- `arhiva/film-3d/`: copia vechiului film 3D. Dublu-clic pe `index.html` de acolo. Codul complet este la eticheta git `film-3d`.
-- `npm run build`: reconstruiește `js/app.js`, `css/style.css` și `index.html` din `src/`.
-- `tools/`: testele automate. Ele verifică funcționarea prin `file://`, contrastul și capturile (au nevoie de Google Chrome).
-- `research.md`: sursele pentru fiecare afirmație istorică.
-- `review.md`: notele pe scene.
-
-
-## Online (GitHub Pages)
-
-Site-ul este online la https://lego202434.github.io/razboaiele-daco-romane/ . Acolo nu există server, așa că rezultatele testului se salvează în browser (localStorage), doar pe dispozitivul elevului. Pentru un clasament comun al clasei, pornește serverul cu `npm start`.
+Fiecare sculptură are trei poze: una luminată din stânga, una din mijloc și una din dreapta. Ele stau una peste alta, iar `js/torta.js` le schimbă opacitatea după poziția mouse-ului. Așa par să se miște și umbrele.

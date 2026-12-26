@@ -1,292 +1,1043 @@
-<!doctype html>
-<html lang="ro" class="no-js" data-theme="night">
+<!DOCTYPE html>
+<html lang="ro">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Războaiele daco-romane (101–102 și 105–106)</title>
-<meta name="claude:search" content="Lecție ilustrată despre războaiele dintre daci și romani din 101–102 și 105–106, cu reliefuri sculptate pe care le luminezi cu o torță. Include povestea în șapte scene, cronologie, dicționar, curiozități, un test de 10 întrebări și o enciclopedie. History lesson, Dacian Wars.">
-<meta name="description" content="Poveste ilustrată și lecție despre războaiele dintre daci și romani, 101–102 și 105–106: Decebal, Traian, podul de la Drobeta, Columna lui Traian și provincia Dacia.">
-<meta name="theme-color" content="#0B0A09">
-<meta name="color-scheme" content="dark light">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Războaiele daco-romane (101–102 și 105–106)</title>
+  <meta name="description" content="Poveste ilustrată și lecție despre războaiele dintre daci și romani, 101–102 și 105–106: Decebal, Traian, podul de la Drobeta, Columna lui Traian și provincia Dacia.">
+  <link rel="icon" href="imagini/favicon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#lectie">Sari direct la lecție</a>
+  <a class="sari" href="#lectie">Sari direct la lecție</a>
 
-<header class="top">
-  <a class="brand" href="#top" translate="no">Războaiele <em>daco-romane</em></a>
-  <nav class="top__nav" aria-label="Principal"><a href="#poveste">Povestea</a><a href="#lectie">Lecția</a><a href="#test">Testul</a><a href="pagini/index.html">Enciclopedia</a></nav>
-  <button type="button" class="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound__wave" d="M16 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M18.6 6c2 1.6 3 3.6 3 6s-1 4.4-3 6"/></svg><span>Sunet <span class="sound__state">oprit</span></span></button>
-</header>
+  <header class="meniu">
+    <a class="logo" href="#sus">Războaiele <em>daco-romane</em></a>
+    <nav class="meniu-linkuri" aria-label="Principal">
+      <a href="#poveste">Povestea</a>
+      <a href="#lectie">Lecția</a>
+      <a href="#test">Testul</a>
+      <a href="pagini/index.html">Enciclopedia</a>
+    </nav>
+    <button type="button" class="sunet" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4z"></path>
+        <path class="sunet-unde" d="M16 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M18.6 6c2 1.6 3 3.6 3 6s-1 4.4-3 6"></path>
+      </svg>
+      <span>Sunet <span class="sunet-stare">oprit</span></span>
+    </button>
+  </header>
 
-<main id="top">
-  <section class="hero" aria-labelledby="titlu">
-    <canvas class="hero__gl" aria-hidden="true"></canvas>
-    <div class="hero__art"><img src="assets/relief/hero.webp" width="2700" height="890" alt="Relief în piatră: în stânga, daci cu steagul draco și săbii curbe, lângă o cetate; în dreapta, legionari cu scuturi și Traian călare. Se întâlnesc la mijloc." fetchpriority="high"></div>
-    <h1 class="hero__title" id="titlu"><span data-carve>Războaiele</span> <span data-carve>daco-romane</span></h1>
-    <div class="hero__foot">
-      <p class="hero__lead">Două războaie, 101–102 și 105–106. Decebal își apără regatul, iar Traian vrea să cucerească Dacia.</p>
-      <p class="hero__cta"><a class="go" href="#poveste">Începe povestea</a><a class="go go--quiet" href="#lectie">Direct la lecție</a></p>
-      <p class="hero__hint"><span class="hint-fine">Mișcă torța peste piatră.</span><span class="hint-touch">Plimbă degetul peste piatră ca s-o luminezi.</span></p>
+  <main id="sus">
+
+    <section class="inceput">
+      <div class="inceput-sculptura">
+        <img src="imagini/scene/inceput-mijloc.webp" alt="Relief în piatră: în stânga, daci cu steagul draco și săbii curbe, lângă o cetate; în dreapta, legionari cu scuturi și Traian călare. Se întâlnesc la mijloc.">
+        <img class="lumina-stanga" src="imagini/scene/inceput-stanga.webp" alt="">
+        <img class="lumina-dreapta" src="imagini/scene/inceput-dreapta.webp" alt="">
+        <div class="umbra"></div>
+      </div>
+      <h1 class="inceput-titlu"><span>Războaiele</span> <span>daco-romane</span></h1>
+      <div class="inceput-jos">
+        <p class="inceput-text">
+          Două războaie, 101–102 și 105–106. Decebal își apără regatul, iar Traian vrea să cucerească Dacia.
+        </p>
+        <p class="inceput-butoane">
+          <a class="buton-mare" href="#poveste">Începe povestea</a>
+          <a class="buton-mare buton-mare-gol" href="#lectie">Direct la lecție</a>
+        </p>
+        <p class="inceput-indiciu">
+          <span class="pentru-mouse">Mișcă torța peste piatră.</span>
+          <span class="pentru-deget">Plimbă degetul peste piatră ca s-o luminezi.</span>
+        </p>
+      </div>
+    </section>
+    <div id="poveste" class="poveste" tabindex="-1">
+
+      <section class="scena" id="regat">
+        <figure class="scena-sculptura" style="--centru: 42%">
+          <img src="imagini/scene/regat-mijloc.webp" alt="Relief: nobili și războinici daci în fața unei cetăți cu turnuri; unul ține un steag draco." loading="lazy">
+          <img class="lumina-stanga" src="imagini/scene/regat-stanga.webp" alt="" loading="lazy">
+          <img class="lumina-dreapta" src="imagini/scene/regat-dreapta.webp" alt="" loading="lazy">
+          <div class="umbra"></div>
+        </figure>
+        <div class="scena-text">
+          <p class="scena-an">87</p>
+          <div>
+            <h2>Regatul lui Decebal</h2>
+            <p>
+              Decebal devine rege. Capitala lui, Sarmizegetusa Regia, se află la circa 1 200 m altitudine, în Munții
+              Orăștiei.
+            </p>
+            <p>
+              Dacii sunt agricultori, mineri și meșteri în fier și argint. Zidurile cetăților lor sunt din blocuri de
+              piatră legate cu bârne de lemn.
+            </p>
+            <p><a class="scena-link" href="#l-daci">Cum trăiau dacii</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cauze">
+        <h2>De ce a început războiul?</h2>
+        <dl>
+          <div>
+            <dt>Înfrângerile de sub Domițian <span class="eticheta sigur">Sigur</span></dt>
+            <dd>Între 85/86 și 88, dacii au învins două armate romane. Roma nu uitase.</dd>
+          </div>
+          <div>
+            <dt>Pacea din 89 <span class="eticheta sigur">Sigur</span></dt>
+            <dd>
+              Decebal devenise rege clientelar și primea bani de la Roma în fiecare an. Traian nu voia să mai
+              plătească.
+            </dd>
+          </div>
+          <div>
+            <dt>Siguranța Dunării <span class="eticheta sigur">Sigur</span></dt>
+            <dd>Un regat dac tot mai puternic amenința provinciile romane de la sud de fluviu.</dd>
+          </div>
+          <div>
+            <dt>Prestigiul <span class="eticheta sigur">Sigur</span></dt>
+            <dd>Traian voia o victorie mare, care să șteargă rușinea trecutului.</dd>
+          </div>
+          <div>
+            <dt>Aurul și resursele <span class="eticheta dezbatut">Dezbătut</span></dt>
+            <dd>
+              Dacia avea mine de aur. Istoricii nu sunt siguri cât de mult a contat aurul în decizia lui Traian.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="scena" id="dunare">
+        <figure class="scena-sculptura" style="--centru: 70%">
+          <img src="imagini/scene/dunare-mijloc.webp" alt="Relief: legionari cu scuturi dreptunghiulare mărșăluiesc pe un pod de vase; Traian arată drumul." loading="lazy">
+          <img class="lumina-stanga" src="imagini/scene/dunare-stanga.webp" alt="" loading="lazy">
+          <img class="lumina-dreapta" src="imagini/scene/dunare-dreapta.webp" alt="" loading="lazy">
+          <div class="umbra"></div>
+        </figure>
+        <div class="scena-text">
+          <p class="scena-an">101</p>
+          <div>
+            <h2>Trecerea Dunării</h2>
+            <p>
+              Armata lui Traian trece fluviul pe poduri de vase, pornind din zona Viminacium. Începe primul război.
+            </p>
+            <p>Traseul exact este reconstituit de istorici, deci este aproximativ.</p>
+            <p><a class="scena-link" href="#l-r1">Primul război</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scena" id="tapae">
+        <figure class="scena-sculptura" style="--centru: 50%">
+          <img src="imagini/scene/tapae-mijloc.webp" alt="Relief: daci cu săbii curbe și scuturi ovale se luptă cu legionari într-o pădure." loading="lazy">
+          <img class="lumina-stanga" src="imagini/scene/tapae-stanga.webp" alt="" loading="lazy">
+          <img class="lumina-dreapta" src="imagini/scene/tapae-dreapta.webp" alt="" loading="lazy">
+          <div class="umbra"></div>
+        </figure>
+        <div class="scena-text">
+          <p class="scena-an">101</p>
+          <div>
+            <h2>Lupta de la Tapae</h2>
+            <p>Romanii câștigă o bătălie grea.</p>
+            <p>
+              Cassius Dio scrie că, atunci când nu au mai avut bandaje, Traian și-a rupt propriile haine pentru
+              răniți.
+            </p>
+            <p><a class="scena-link" href="pagini/batalii.html">Marile bătălii</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scena" id="pace">
+        <figure class="scena-sculptura" style="--centru: 60%">
+          <img src="imagini/scene/pace-mijloc.webp" alt="Relief: doi daci îngenuncheați întind mâinile spre Traian, care stă pe o platformă de piatră." loading="lazy">
+          <img class="lumina-stanga" src="imagini/scene/pace-stanga.webp" alt="" loading="lazy">
+          <img class="lumina-dreapta" src="imagini/scene/pace-dreapta.webp" alt="" loading="lazy">
+          <div class="umbra"></div>
+        </figure>
+        <div class="scena-text">
+          <p class="scena-an">102</p>
+          <div>
+            <h2>O pace grea</h2>
+            <p>
+              În iarna 101–102, dacii și aliații lor roxolani atacă la sud de Dunăre și sunt învinși. Decebal cere
+              pace.
+            </p>
+            <p>Rămâne rege, dar predă armele și meșterii și își dărâmă cetățile.</p>
+            <p><a class="scena-link" href="pagini/primul-razboi.html">Primul război, pe larg</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scena" id="pod">
+        <figure class="scena-sculptura" style="--centru: 59%">
+          <img src="imagini/scene/pod-mijloc.webp" alt="Relief: soldați și un călăreț trec un pod lung cu arce de lemn și pile de piatră." loading="lazy">
+          <img class="lumina-stanga" src="imagini/scene/pod-stanga.webp" alt="" loading="lazy">
+          <img class="lumina-dreapta" src="imagini/scene/pod-dreapta.webp" alt="" loading="lazy">
+          <div class="umbra"></div>
+        </figure>
+        <div class="scena-text">
+          <p class="scena-an">103–105</p>
+          <div>
+            <h2>Podul de la Drobeta</h2>
+            <p>
+              Apolodor din Damasc ridică un pod peste Dunăre: 20 de pile de piatră, arce de lemn, circa 1 135 m
+              lungime.
+            </p>
+            <p>Armata poate trece fluviul în orice anotimp. Anii construcției sunt aproximativi.</p>
+            <p><a class="scena-link" href="pagini/podul-de-la-drobeta.html">Cum a fost construit podul</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scena foc" id="asediu">
+        <figure class="scena-sculptura" style="--centru: 53%">
+          <img src="imagini/scene/asediu-mijloc.webp" alt="Relief: soldați romani sub un acoperiș de scuturi ajung la zidul unei cetăți; dacii aruncă pietre și un buștean." loading="lazy">
+          <img class="lumina-stanga" src="imagini/scene/asediu-stanga.webp" alt="" loading="lazy">
+          <img class="lumina-dreapta" src="imagini/scene/asediu-dreapta.webp" alt="" loading="lazy">
+          <div class="umbra"></div>
+        </figure>
+        <div class="scena-text">
+          <p class="scena-an">105–106</p>
+          <div>
+            <h2>Cade Sarmizegetusa</h2>
+            <p>
+              Decebal nu respectă pacea. Traian pornește din nou, iar în 106 romanii asediază și cuceresc capitala.
+            </p>
+            <p>Decebal se retrage în munți și, ca să nu fie prins, își ia viața.</p>
+            <p><a class="scena-link" href="pagini/al-doilea-razboi.html">Al doilea război, pe larg</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scena" id="dupa">
+        <figure class="scena-sculptura" style="--centru: 77%">
+          <img src="imagini/scene/dupa-mijloc.webp" alt="Relief: o familie de daci pleacă la drum cu turma de oi; în spate se vede o clădire romană." loading="lazy">
+          <img class="lumina-stanga" src="imagini/scene/dupa-stanga.webp" alt="" loading="lazy">
+          <img class="lumina-dreapta" src="imagini/scene/dupa-dreapta.webp" alt="" loading="lazy">
+          <div class="umbra"></div>
+        </figure>
+        <div class="scena-text">
+          <p class="scena-an">după 106</p>
+          <div>
+            <h2>Ce a rămas</h2>
+            <p>
+              O parte din Dacia devine provincie romană. Vin coloniști, apar drumuri, orașe și mine de aur. Dacii
+              liberi rămân în afara ei.
+            </p>
+            <p>
+              Pe la 271–275, Aurelian retrage armata și administrația la sud de Dunăre. Istoricii încă discută câți
+              oameni au rămas în nord.
+            </p>
+            <p><a class="scena-link" href="#l-provincia">Provincia și romanizarea</a></p>
+          </div>
+        </div>
+      </section>
+      <p class="poveste-nota">
+        Atenție la sursă: aproape tot ce știm vine de la învingători. <a href="pagini/columna-lui-traian.html">Columna
+        lui Traian</a> laudă armata romană; nu este o cronică neutră. Reliefurile de aici sunt desene noi, inspirate
+        de stilul ei.
+      </p>
     </div>
-  </section>
+    <div id="lectie" class="lectie" tabindex="-1">
+      <nav class="lectie-meniu" aria-label="Secțiunile lecției">
+        <a href="#lectia">Lecția</a>
+        <a href="#cronologie">Cronologie</a>
+        <a href="#fata-in-fata">Față în față</a>
+        <a href="#dictionar">Dicționar</a>
+        <a href="#stiai-ca">Știai că…?</a>
+        <a href="#test">Test</a>
+        <a href="#rezultate">Clasament</a>
+        <a href="#enciclopedie">Enciclopedia</a>
+        <a href="#recapitulare">În 60 de secunde</a>
+        <a href="#surse">Surse</a>
+      </nav>
 
-  <div id="poveste" class="story" tabindex="-1"><section class="scene" data-id="regat" data-focus="0.45" aria-labelledby="sc-regat">
-    <figure class="scene__stone"><img src="assets/relief/regat.webp" width="1700" height="780" alt="Relief: nobili și războinici daci în fața unei cetăți cu turnuri; unul ține un steag draco." loading="eager" decoding="async" style="object-position:42% 100%"></figure>
-    <div class="scene__text">
-      <p class="scene__year">87</p>
-      <div><h2 id="sc-regat">Regatul lui Decebal</h2><p>Decebal devine rege. Capitala lui, Sarmizegetusa Regia, se află la circa 1 200 m altitudine, în Munții Orăștiei.</p><p>Dacii sunt agricultori, mineri și meșteri în fier și argint. Zidurile cetăților lor sunt din blocuri de piatră legate cu bârne de lemn.</p><p><a class="scene__more" href="#l-daci">Cum trăiau dacii</a></p></div>
+      <section class="lectie-intro">
+        <h2>Lecția, pe <em>îndelete</em></h2>
+        <p>
+          Aici găsești totul scris, cu calm: lecția, o cronologie, un dicționar, curiozități verificate și un test.
+        </p>
+      </section>
+
+      <section id="lectia" class="text-lectie">
+        <aside class="text-lectie-cuprins" aria-label="Cuprinsul lecției">
+          <h2>Lecția</h2>
+          <ol>
+            <li><a href="#l-lumi">Două lumi</a></li>
+            <li><a href="#l-daci">Cum trăiau dacii</a></li>
+            <li><a href="#l-cauze">Cauzele</a></li>
+            <li><a href="#l-r1">Primul război</a></li>
+            <li><a href="#l-pod">Podul</a></li>
+            <li><a href="#l-r2">Al doilea război</a></li>
+            <li><a href="#l-columna">Columna</a></li>
+            <li><a href="#l-provincia">Provincia</a></li>
+          </ol>
+        </aside>
+
+        <article class="text-lectie-continut">
+          <h3 id="l-lumi">Două lumi față în față</h3>
+          <p>
+            Pe la anul 100 d.Hr., pe o mare porțiune, granița de nord a Imperiului Roman era Dunărea. La sud de fluviu
+            se afla provincia romană Moesia. La nord de fluviu, în Carpați și în jurul lor, trăiau dacii. Autorii
+            greci îi numeau mai des geți, iar istoricii de azi vorbesc adesea despre geto-daci.
+          </p>
+          <p>
+            Dacii nu au fost mereu uniți. În secolul I î.Hr., regele <strong>Burebista</strong> a adunat triburile
+            într-un regat mare, dar după moartea lui, în jurul anului 44 î.Hr., regatul s-a împărțit.
+            <strong>Decebal</strong> a devenit rege abia în anul 87 d.Hr., la circa 130 de ani după Burebista. Cei doi
+            nu s-au cunoscut și nu au luptat niciodată împreună.
+          </p>
+          <h3 id="l-daci">Cum trăiau dacii</h3>
+          <p>
+            Inima regatului lui Decebal erau <strong>Munții Orăștiei</strong>. Aici, dacii au construit cetăți pe
+            vârfuri de munte, cu ziduri din blocuri de piatră tăiată, legate cu bârne de lemn. Acest tip de zid se
+            numește <em>murus dacicus</em>. Capitala, <strong>Sarmizegetusa Regia</strong>, se afla la circa 1 200 m
+            altitudine. Lângă ea erau sanctuare din andezit și calcar, printre care un mare sanctuar circular, și o
+            piesă rotundă de andezit numită azi „discul solar”. Istoricii nu sunt siguri la ce foloseau exact aceste
+            sanctuare: pentru ritualuri, poate și pentru măsurarea timpului. Șase dintre aceste cetăți sunt, din 1999,
+            în Patrimoniul Mondial UNESCO.
+          </p>
+          <p>
+            Atenție la nume: <strong>Sarmizegetusa Regia</strong> era capitala dacilor, în munți. <strong>Ulpia
+            Traiana Sarmizegetusa</strong> este un oraș roman, construit după cucerire, la circa 40 km distanță. Sunt
+            două locuri diferite.
+          </p>
+          <p>
+            Majoritatea dacilor trăiau din agricultură: cultivau grâu, orz și mei. Erau și mineri, meșteri în fier și
+            argint și negustori. La Sarmizegetusa Regia aveau chiar conducte de apă din ceramică. Societatea avea
+            nobili, numiți <em>tarabostes</em>, și oameni de rând, numiți <em>comati</em>. Despre credințele lor știm
+            puțin. Istoricul grec Herodot scria că geții credeau în nemurire și în zeul Zalmoxis, dar istoricii
+            discută și azi ce fel de zeu era acesta. În luptă, dacii purtau un steag deosebit, <strong>draco</strong>:
+            un cap de lup din metal, pe o prăjină, cu o coadă de pânză care se umfla în vânt.
+          </p>
+          <h3 id="l-cauze">De ce au început războaiele</h3>
+          <p>
+            Conflictul a început înainte de Traian. Între anii 85/86 și 88, pe vremea împăratului
+            <strong>Domițian</strong>, dacii au atacat provincia romană Moesia, la sud de Dunăre. Guvernatorul Oppius
+            Sabinus a fost ucis, iar apoi armata lui Cornelius Fuscus a fost înfrântă. În 88, romanii au câștigat o
+            bătălie la Tapae, dar în <strong>89</strong> Domițian a preferat să facă pace. Decebal a devenit
+            <strong>rege clientelar</strong> al Romei: primea bani în fiecare an și chiar meșteri romani.
+          </p>
+          <p>
+            <strong>Traian</strong>, împărat din 98, nu a mai acceptat această situație. Istoricul antic
+            <strong>Cassius Dio</strong> spune că Traian era nemulțumit de banii plătiți dacilor și de puterea tot mai
+            mare a lui Decebal. Se adăugau siguranța graniței de pe Dunăre și dorința de prestigiu. Istoricii mai
+            discută cât de mult a contat aurul Daciei; acesta este un motiv dezbătut, nu sigur.
+          </p>
+          <h3 id="l-r1">Primul război (101–102)</h3>
+          <p>
+            În 101, Traian a trecut Dunărea pe poduri de vase și a înaintat spre munții dacilor. Traseele exacte sunt
+            reconstituite de istorici, deci sunt aproximative. La <strong>Tapae</strong>, romanii au câștigat o
+            bătălie grea. Cassius Dio povestește că, atunci când nu au mai avut bandaje, Traian și-a rupt propriile
+            haine pentru răniți.
+          </p>
+          <p>
+            În iarna 101–102, dacii și aliații lor, <strong>roxolanii</strong>, au atacat Moesia. Romanii i-au învins,
+            iar lângă <strong>Adamclisi</strong>, în Dobrogea de azi, Traian a ridicat mai târziu, în 109, monumentul
+            <em>Tropaeum Traiani</em>. În 102, romanii au înaintat spre Sarmizegetusa Regia și Decebal a cerut pace.
+            Condițiile erau grele: dacii predau armele, mașinile de război și meșterii, dărâmau cetăți și trebuiau să
+            aibă aceiași prieteni și dușmani ca Roma.
+          </p>
+          <h3 id="l-pod">Podul de la Drobeta</h3>
+          <p>
+            Între cele două războaie, arhitectul <strong>Apolodor din Damasc</strong> a construit pentru Traian un pod
+            peste Dunăre, la <strong>Drobeta</strong> (azi Drobeta-Turnu Severin). Podul avea 20 de pile de piatră și
+            arce de lemn și era lung de circa 1 135 m. Unele surse dau cifre puțin diferite. Datorită lui, armata
+            putea trece fluviul în orice anotimp. Mai târziu, împăratul Hadrian a pus să fie demontată partea de lemn.
+            Astăzi se mai văd doar resturi ale pilelor.
+          </p>
+          <h3 id="l-r2">Al doilea război (105–106)</h3>
+          <p>
+            Decebal nu a respectat pacea. Și-a refăcut armele și cetățile, a primit dezertori romani și a ocupat
+            teritorii ale vecinilor săi iazigi. Senatul l-a declarat din nou dușman al Romei, iar în 105 Traian a
+            pornit din nou la război. Cassius Dio povestește că dacii l-au capturat pe comandantul roman Longinus, iar
+            acesta s-a otrăvit, ca să nu poată fi folosit în negocieri.
+          </p>
+          <p>
+            În <strong>106</strong>, după un asediu, romanii au cucerit <strong>Sarmizegetusa Regia</strong>. Decebal
+            s-a retras în munți. Când a fost ajuns din urmă de călăreți romani, și-a luat viața ca să nu fie capturat.
+            Piatra funerară a unuia dintre acești călăreți, Tiberius Claudius Maximus, a fost găsită în 1965 în
+            Grecia. La Roma, victoria a fost sărbătorită cu jocuri care au durat 123 de zile.
+          </p>
+          <h3 id="l-columna">Columna lui Traian: o sursă cu grijă</h3>
+          <p>
+            În anul 113, la Roma a fost inaugurată <strong>Columna lui Traian</strong>. În jurul ei se înfășoară o
+            bandă sculptată de circa 190 m, cu 155 de scene și peste 2 600 de personaje. Este cea mai bogată sursă în
+            imagini despre aceste războaie, dar trebuie citită cu grijă: a fost făcută de învingători ca să-l laude pe
+            Traian și armata romană. Este <strong>propagandă</strong>, nu o cronică neutră. De altfel, aproape tot ce
+            știm despre războaie vine din surse romane, mai ales din Cassius Dio, a cărui carte despre Traian s-a
+            păstrat doar în rezumat. O copie completă a Columnei se află la Muzeul Național de Istorie a României, în
+            București.
+          </p>
+          <h3 id="l-provincia">Provincia Dacia și romanizarea</h3>
+          <p>
+            Din 106, o parte din teritoriul dacilor a devenit <strong>provincia romană Dacia</strong>: Banatul,
+            Oltenia și Transilvania. Roma <strong>nu</strong> a cucerit tot teritoriul locuit de daci. Dacii liberi,
+            de exemplu carpii, au rămas în afara provinciei. Capitala a fost <strong>Ulpia Traiana
+            Sarmizegetusa</strong>, oraș nou, iar <strong>Apulum</strong> a devenit centrul militar. Au apărut castre,
+            drumuri și orașe precum Napoca, Porolissum, Drobeta și Romula. În Munții Apuseni, romanii au exploatat
+            minele de aur, cu mineri aduși din Dalmația.
+          </p>
+          <p>
+            Traian a adus coloniști „din toată lumea romană”, după cum scria Eutropius. Așa a început
+            <strong>romanizarea</strong>: un proces lung prin care oamenii din provincie au preluat limba latină,
+            legile, religia și obiceiurile romane. Din latina vorbită s-a format, în secolele următoare, limba română.
+          </p>
+          <p>
+            Pe la <strong>271–275</strong>, împăratul <strong>Aurelian</strong> a retras armata și administrația
+            romană la sud de Dunăre. Istoricii nu sunt de acord cât de mulți oameni au rămas la nord de fluviu și cum
+            exact s-a format poporul român. Este una dintre întrebările încă discutate ale istoriei noastre.
+          </p>
+        </article>
+      </section>
+
+      <section id="cronologie" class="cronologie">
+        <header class="titlu-sectiune"><h2>Cronologie</h2><p>Alege un an ca să vezi ce s-a întâmplat.</p></header>
+        <div class="cronologie-banda">
+          <ol class="cronologie-lista" role="list">
+            <li style="--x:0">
+              <button type="button" class="cronologie-punct" aria-pressed="true" data-text="Regele Burebista unește triburile dacilor într-un regat mare. După moartea lui, regatul se împarte.">
+                <span class="cronologie-an">c. 82–44 î.Hr.</span>
+                <span class="cronologie-nume">Burebista</span>
+              </button>
+            </li>
+            <li style="--x:1">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="Dacii atacă Moesia. Guvernatorul Oppius Sabinus și apoi Cornelius Fuscus sunt învinși. În 88, romanii câștigă la Tapae.">
+                <span class="cronologie-an">85/86–88</span>
+                <span class="cronologie-nume">Războiul lui Domițian</span>
+              </button>
+            </li>
+            <li style="--x:1.4">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="Decebal conduce dacii din Munții Orăștiei, cu capitala la Sarmizegetusa Regia.">
+                <span class="cronologie-an">87</span>
+                <span class="cronologie-nume">Decebal devine rege</span>
+              </button>
+            </li>
+            <li style="--x:2">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="Decebal devine rege clientelar: primește bani anual și meșteri de la Roma.">
+                <span class="cronologie-an">89</span>
+                <span class="cronologie-nume">Pacea lui Domițian</span>
+              </button>
+            </li>
+            <li style="--x:3">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="Traian ajunge împărat. Nu mai vrea să plătească dacilor.">
+                <span class="cronologie-an">98</span>
+                <span class="cronologie-nume">Traian, împărat</span>
+              </button>
+            </li>
+            <li style="--x:4">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="Romanii trec Dunărea pe poduri de vase. Victorie grea la Tapae.">
+                <span class="cronologie-an">101</span>
+                <span class="cronologie-nume">Începe primul război</span>
+              </button>
+            </li>
+            <li style="--x:4.6">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="Dacii și roxolanii atacă Moesia. Romanii câștigă lângă Adamclisi.">
+                <span class="cronologie-an">101–102</span>
+                <span class="cronologie-nume">Atacul din iarnă</span>
+              </button>
+            </li>
+            <li style="--x:5.2">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="Decebal predă armele și meșterii și își dărâmă cetățile.">
+                <span class="cronologie-an">102</span>
+                <span class="cronologie-nume">Pacea din 102</span>
+              </button>
+            </li>
+            <li style="--x:6">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="Apolodor din Damasc construiește podul peste Dunăre: 20 de pile de piatră, arce de lemn.">
+                <span class="cronologie-an">c. 103–105</span>
+                <span class="cronologie-nume">Podul de la Drobeta</span>
+              </button>
+            </li>
+            <li style="--x:6.8">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="Decebal încalcă pacea. Senatul îl declară dușman, iar Traian pornește din nou.">
+                <span class="cronologie-an">105</span>
+                <span class="cronologie-nume">Începe al doilea război</span>
+              </button>
+            </li>
+            <li style="--x:7.6">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="Romanii cuceresc capitala. Decebal își ia viața ca să nu fie prins. Se formează provincia Dacia.">
+                <span class="cronologie-an">106</span>
+                <span class="cronologie-nume">Căderea Sarmizegetusei</span>
+              </button>
+            </li>
+            <li style="--x:8.3">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="Este fondată capitala provinciei, un oraș roman nou, la circa 40 km de vechea capitală dacică.">
+                <span class="cronologie-an">c. 106–110</span>
+                <span class="cronologie-nume">Ulpia Traiana Sarmizegetusa</span>
+              </button>
+            </li>
+            <li style="--x:8.9">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="La Adamclisi este ridicat un mare monument al victoriei, cu 54 de metope sculptate.">
+                <span class="cronologie-an">109</span>
+                <span class="cronologie-nume">Tropaeum Traiani</span>
+              </button>
+            </li>
+            <li style="--x:9.5">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="La Roma este inaugurată Columna, cu o friză de circa 190 m și 155 de scene.">
+                <span class="cronologie-an">113</span>
+                <span class="cronologie-nume">Columna lui Traian</span>
+              </button>
+            </li>
+            <li style="--x:11">
+              <button type="button" class="cronologie-punct" aria-pressed="false" data-text="Împăratul Aurelian retrage armata și administrația la sud de Dunăre.">
+                <span class="cronologie-an">c. 271–275</span>
+                <span class="cronologie-nume">Retragerea aureliană</span>
+              </button>
+            </li>
+          </ol>
+        </div>
+        <div id="cronologie-detalii" class="cronologie-detalii" aria-live="polite">
+          <p class="cronologie-an-mare">c. 82–44 î.Hr.</p>
+          <h3>Burebista</h3>
+          <p class="cronologie-text">
+            Regele Burebista unește triburile dacilor într-un regat mare. După moartea lui, regatul se împarte.
+          </p>
+        </div>
+      </section>
+
+      <section id="fata-in-fata" class="comparatie">
+        <header class="titlu-sectiune">
+          <h2>Decebal și <em>Traian</em></h2>
+          <p>Trage de cursorul de sub tabel ca să vezi mai bine una dintre părți.</p>
+        </header>
+        <div class="comparatie-tabel">
+          <div class="comparatie-parte decebal">
+            <p class="comparatie-rol">Rege al dacilor</p>
+            <img class="comparatie-poza" src="imagini/articole/decebal.webp" alt="" loading="lazy">
+            <h3>Decebal</h3>
+            <dl>
+              <div class="comparatie-rand"><dt>A condus</dt><dd>87–106 d.Hr.</dd></div>
+              <div class="comparatie-rand"><dt>Capitala</dt><dd>Sarmizegetusa Regia, în Munții Orăștiei</dd></div>
+              <div class="comparatie-rand">
+                <dt>Ce voia</dt>
+                <dd>Un regat puternic și liber, cu cetăți și aliați</dd>
+              </div>
+              <div class="comparatie-rand">
+                <dt>Puncte tari</dt>
+                <dd>Cetăți pe munte, cunoașterea terenului, aliați roxolani</dd>
+              </div>
+              <div class="comparatie-rand">
+                <dt>Cum îl cunoaștem</dt>
+                <dd>Aproape numai din surse romane: Cassius Dio și Columna</dd>
+              </div>
+              <div class="comparatie-rand"><dt>Finalul</dt><dd>În 106 își ia viața ca să nu fie capturat</dd></div>
+            </dl>
+          </div>
+          <div class="comparatie-parte traian">
+            <p class="comparatie-rol">Împărat roman</p>
+            <img class="comparatie-poza" src="imagini/articole/traian.webp" alt="" loading="lazy">
+            <h3>Traian</h3>
+            <dl>
+              <div class="comparatie-rand"><dt>A condus</dt><dd>98–117 d.Hr.</dd></div>
+              <div class="comparatie-rand"><dt>Capitala</dt><dd>Roma</dd></div>
+              <div class="comparatie-rand">
+                <dt>Ce voia</dt>
+                <dd>Siguranța Dunării, oprirea plăților, prestigiu</dd>
+              </div>
+              <div class="comparatie-rand">
+                <dt>Puncte tari</dt>
+                <dd>Legiuni disciplinate, ingineri, drumuri, podul de la Drobeta</dd>
+              </div>
+              <div class="comparatie-rand">
+                <dt>Cum îl cunoaștem</dt>
+                <dd>Din surse romane, monede, inscripții și monumente</dd>
+              </div>
+              <div class="comparatie-rand">
+                <dt>Finalul</dt>
+                <dd>Moare în 117; Columna din 113 îi laudă victoria</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <label class="comparatie-cursor">
+          <span>Echilibru între Decebal și Traian</span>
+          <input type="range" min="15" max="85" value="50">
+        </label>
+      </section>
+
+      <section id="dictionar" class="dictionar">
+        <header class="titlu-sectiune">
+          <h2>Dicționar</h2>
+          <label class="dictionar-cauta">
+            <span>Caută un termen</span>
+            <input id="cauta-termen" type="search" placeholder="de exemplu, castru…">
+          </label>
+        </header>
+        <dl class="dictionar-lista">
+          <div class="dictionar-termen">
+            <dt>Castru</dt>
+            <dd>Tabără militară romană, fortificată, cu ziduri, porți și drumuri drepte în interior.</dd>
+          </div>
+          <div class="dictionar-termen">
+            <dt>Legiune</dt>
+            <dd>Mare unitate a armatei romane, formată din soldați cetățeni romani.</dd>
+          </div>
+          <div class="dictionar-termen">
+            <dt>Provincie</dt>
+            <dd>Teritoriu cucerit de Roma și condus de un guvernator trimis de la Roma.</dd>
+          </div>
+          <div class="dictionar-termen">
+            <dt>Colonie</dt>
+            <dd>Oraș nou întemeiat de romani, unde se așezau cetățeni romani, de exemplu foști soldați.</dd>
+          </div>
+          <div class="dictionar-termen">
+            <dt>Stat clientelar</dt>
+            <dd>
+              Stat cu rege propriu, dar care depinde de un stat mai puternic și îi ascultă politica. Așa a fost Dacia
+              după pacea din 89.
+            </dd>
+          </div>
+          <div class="dictionar-termen">
+            <dt>Romanizare</dt>
+            <dd>Procesul lung prin care o populație preia limba latină, legile, religia și obiceiurile romane.</dd>
+          </div>
+          <div class="dictionar-termen">
+            <dt>Propagandă</dt>
+            <dd>
+              Imagini sau texte făcute ca să-i convingă pe oameni de un punct de vedere, de exemplu că împăratul e un
+              mare învingător.
+            </dd>
+          </div>
+          <div class="dictionar-termen">
+            <dt>Draco</dt>
+            <dd>Steagul de luptă al dacilor: un cap de lup din metal, pe o prăjină, cu o coadă de pânză.</dd>
+          </div>
+          <div class="dictionar-termen">
+            <dt>Murus dacicus</dt>
+            <dd>Zid dacic din blocuri de piatră tăiată, legate între ele cu bârne de lemn.</dd>
+          </div>
+          <div class="dictionar-termen">
+            <dt>Sanctuar</dt>
+            <dd>Loc sacru, folosit pentru ritualuri religioase.</dd>
+          </div>
+        </dl>
+        <p class="dictionar-gol" hidden>Niciun termen găsit. Încearcă alt cuvânt.</p>
+      </section>
+
+      <section id="stiai-ca" class="stiai-ca">
+        <header class="titlu-sectiune">
+          <h2>Știai <em>că…?</em></h2>
+          <p>Șase lucruri verificate. Apasă pe o carte ca s-o întorci.</p>
+        </header>
+        <ul class="cartonase">
+          <li class="cartonas lat">
+            <button type="button" class="cartonas-buton" aria-pressed="false">
+              <span class="cartonas-parte cartonas-fata">
+                <img class="cartonas-poza" src="imagini/articole/traian.webp" alt="" loading="lazy">
+                <span class="cartonas-numar">1</span>
+                <span class="cartonas-titlu">Un împărat fără haine de rezervă</span>
+                <span class="cartonas-indiciu">Întoarce</span>
+              </span>
+              <span class="cartonas-parte cartonas-spate">
+                La Tapae, când nu au mai avut bandaje, Traian și-a rupt propriile haine pentru răniți. Așa povestește
+                Cassius Dio.
+              </span>
+            </button>
+          </li>
+          <li class="cartonas inalt">
+            <button type="button" class="cartonas-buton" aria-pressed="false">
+              <span class="cartonas-parte cartonas-fata">
+                <img class="cartonas-poza" src="imagini/articole/falx.webp" alt="" loading="lazy">
+                <span class="cartonas-numar">2</span>
+                <span class="cartonas-titlu">Un mesaj pe o ciupercă</span>
+                <span class="cartonas-indiciu">Întoarce</span>
+              </span>
+              <span class="cartonas-parte cartonas-spate">
+                Cassius Dio scrie că, înainte de Tapae, aliații dacilor i-au trimis lui Traian un mesaj scris pe o
+                ciupercă uriașă. Este o anecdotă antică.
+              </span>
+            </button>
+          </li>
+          <li class="cartonas">
+            <button type="button" class="cartonas-buton" aria-pressed="false">
+              <span class="cartonas-parte cartonas-fata">
+                <img class="cartonas-poza" src="imagini/articole/lupta.webp" alt="" loading="lazy">
+                <span class="cartonas-numar">3</span>
+                <span class="cartonas-titlu">Mormântul unui călăreț</span>
+                <span class="cartonas-indiciu">Întoarce</span>
+              </span>
+              <span class="cartonas-parte cartonas-spate">
+                Piatra funerară a lui Tiberius Claudius Maximus, călărețul care l-a ajuns din urmă pe Decebal, a fost
+                găsită în 1965, în Grecia.
+              </span>
+            </button>
+          </li>
+          <li class="cartonas">
+            <button type="button" class="cartonas-buton" aria-pressed="false">
+              <span class="cartonas-parte cartonas-fata">
+                <img class="cartonas-poza" src="imagini/articole/columna.webp" alt="" loading="lazy">
+                <span class="cartonas-numar">4</span>
+                <span class="cartonas-titlu">Columna, la București</span>
+                <span class="cartonas-indiciu">Întoarce</span>
+              </span>
+              <span class="cartonas-parte cartonas-spate">
+                O copie completă a Columnei lui Traian se află la Muzeul Național de Istorie a României.
+              </span>
+            </button>
+          </li>
+          <li class="cartonas inalt">
+            <button type="button" class="cartonas-buton" aria-pressed="false">
+              <span class="cartonas-parte cartonas-fata">
+                <img class="cartonas-poza" src="imagini/articole/pod.webp" alt="" loading="lazy">
+                <span class="cartonas-numar">5</span>
+                <span class="cartonas-titlu">Un pod demontat de un împărat</span>
+                <span class="cartonas-indiciu">Întoarce</span>
+              </span>
+              <span class="cartonas-parte cartonas-spate">
+                Hadrian, urmașul lui Traian, a pus să fie demontată partea de lemn a podului, de teamă că dușmanii
+                l-ar putea folosi.
+              </span>
+            </button>
+          </li>
+          <li class="cartonas lat">
+            <button type="button" class="cartonas-buton" aria-pressed="false">
+              <span class="cartonas-parte cartonas-fata">
+                <img class="cartonas-poza" src="imagini/articole/legiune.webp" alt="" loading="lazy">
+                <span class="cartonas-numar">6</span>
+                <span class="cartonas-titlu">123 de zile de sărbătoare</span>
+                <span class="cartonas-indiciu">Întoarce</span>
+              </span>
+              <span class="cartonas-parte cartonas-spate">
+                După victoria din 106, la Roma au avut loc jocuri care au durat 123 de zile, scrie Cassius Dio.
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section id="test" class="test">
+        <header class="titlu-sectiune">
+          <h2>Testează-te</h2>
+          <p>Zece întrebări. Afli imediat dacă ai răspuns corect și de ce.</p>
+        </header>
+        <div class="test-bara"><span></span></div>
+        <div class="test-intrebare"></div>
+        <button type="button" class="buton buton-plin test-urmatoarea">Întrebarea următoare</button>
+        <div class="test-rezultat" aria-live="polite" hidden>
+          <p class="test-scor"></p>
+          <p class="test-mesaj"></p>
+          <form class="test-salveaza">
+            <label for="nume-elev">Numele tău, pentru clasamentul clasei</label>
+            <input id="nume-elev" type="text" maxlength="40" placeholder="de exemplu, Ana M.…">
+            <button type="submit" class="buton buton-plin">Salvează rezultatul</button>
+            <p class="test-salvat" aria-live="polite"></p>
+          </form>
+          <button type="button" class="buton test-reia">Reia testul</button>
+        </div>
+      </section>
+
+      <section id="rezultate" class="clasament">
+        <header class="titlu-sectiune">
+          <h2>Clasamentul <em>clasei</em></h2>
+          <p>Primele 10 rezultate și cât de bine s-a descurcat toată clasa.</p>
+        </header>
+        <div class="clasament-continut">
+          <ol class="clasament-lista"></ol>
+          <p class="clasament-gol" hidden>Încă nu a salvat nimeni un rezultat. Fă testul și fii primul.</p>
+          <dl class="clasament-statistici"></dl>
+        </div>
+        <p class="clasament-nota">
+          Rezultatele se salvează doar în acest browser. Pentru un clasament comun al clasei, site-ul trebuie pornit
+          de pe un calculator cu comanda npm start.
+        </p>
+      </section>
+
+      <section id="enciclopedie" class="articole">
+        <header class="titlu-sectiune">
+          <h2>Mergi <em>mai departe</em></h2>
+          <p>
+            31 de pagini verificate despre oameni, bătălii, cetăți, credințe și provincia romană. Fiecare are un
+            mini-test.
+          </p>
+        </header>
+        <ul class="articole-lista">
+          <li>
+            <a href="pagini/burebista.html"><img src="imagini/articole/burebista.webp" alt="" loading="lazy"><span>Rege
+            al geto-dacilor · c. 82–44 î.Hr.</span><b>Burebista</b></a>
+          </li>
+          <li>
+            <a href="pagini/decebal.html"><img src="imagini/articole/decebal.webp" alt="" loading="lazy"><span>Rege al
+            dacilor · c. 87–106 d.Hr.</span><b>Decebal</b></a>
+          </li>
+          <li>
+            <a href="pagini/traian.html"><img src="imagini/articole/traian.webp" alt="" loading="lazy"><span>Împărat
+            roman · 98–117 d.Hr.</span><b>Traian</b></a>
+          </li>
+          <li>
+            <a href="pagini/apolodor.html"><img src="imagini/articole/pod.webp" alt="" loading="lazy"><span>Arhitect
+            și inginer · secolul II</span><b>Apolodor din Damasc</b></a>
+          </li>
+          <li>
+            <a href="pagini/razboiul-lui-domitian.html"><img src="imagini/articole/draco.webp" alt="" loading="lazy"><span>Preludiul
+            · 85/86–89 d.Hr.</span><b>Războiul lui Domițian</b></a>
+          </li>
+          <li>
+            <a href="pagini/primul-razboi.html"><img src="imagini/articole/harta.svg" alt="" loading="lazy"><span>Războiul
+            I · 101–102 d.Hr.</span><b>Primul război (101–102)</b></a>
+          </li>
+          <li>
+            <a href="pagini/al-doilea-razboi.html"><img src="imagini/articole/cetate.webp" alt="" loading="lazy"><span>Războiul
+            II · 105–106 d.Hr.</span><b>Al doilea război (105–106)</b></a>
+          </li>
+          <li>
+            <a href="pagini/batalii.html"><img src="imagini/articole/legiune.webp" alt="" loading="lazy"><span>Patru
+            momente decisive · 88–106</span><b>Marile bătălii</b></a>
+          </li>
+          <li>
+            <a href="pagini/sarmizegetusa-regia.html"><img src="imagini/articole/sanctuar.webp" alt="" loading="lazy"><span>Capitala
+            dacică · Munții Orăștiei</span><b>Sarmizegetusa Regia</b></a>
+          </li>
+          <li>
+            <a href="pagini/cetatile-din-muntii-orastiei.html"><img src="imagini/articole/cetate.webp" alt="" loading="lazy"><span>Patrimoniu
+            UNESCO · 6 cetăți</span><b>Cetățile din Munții Orăștiei</b></a>
+          </li>
+          <li>
+            <a href="pagini/podul-de-la-drobeta.html"><img src="imagini/articole/pod.webp" alt="" loading="lazy"><span>Podul
+            lui Traian · 103–105 d.Hr.</span><b>Podul de la Drobeta</b></a>
+          </li>
+          <li>
+            <a href="pagini/columna-lui-traian.html"><img src="imagini/articole/columna.webp" alt="" loading="lazy"><span>Roma
+            · inaugurată în 113 d.Hr.</span><b>Columna lui Traian</b></a>
+          </li>
+          <li>
+            <a href="pagini/tropaeum-traiani.html"><img src="imagini/articole/trofeu.webp" alt="" loading="lazy"><span>Adamclisi
+            · terminat c. 109 d.Hr.</span><b>Tropaeum Traiani</b></a>
+          </li>
+          <li>
+            <a href="pagini/draco.html"><img src="imagini/articole/draco.webp" alt="" loading="lazy"><span>Steag de
+            luptă · Columna lui Traian</span><b>Stindardul draco</b></a>
+          </li>
+          <li>
+            <a href="pagini/armata-romana.html"><img src="imagini/articole/legiune.webp" alt="" loading="lazy"><span>Legiuni
+            și auxiliari · 101–106</span><b>Armata romană</b></a>
+          </li>
+          <li>
+            <a href="pagini/armata-dacica.html"><img src="imagini/articole/falx.webp" alt="" loading="lazy"><span>Falci,
+            cetăți și aliați</span><b>Armata dacică</b></a>
+          </li>
+          <li>
+            <a href="pagini/religia-dacilor.html"><img src="imagini/articole/sanctuar.webp" alt="" loading="lazy"><span>Credințe
+            · după Herodot și Strabon</span><b>Zalmoxis și religia dacilor</b></a>
+          </li>
+          <li>
+            <a href="pagini/viata-dacilor.html"><img src="imagini/articole/sat.webp" alt="" loading="lazy"><span>Case,
+            meșteșuguri, limbă</span><b>Viața de zi cu zi a dacilor</b></a>
+          </li>
+          <li>
+            <a href="pagini/aurul-dacilor.html"><img src="imagini/articole/bratara.webp" alt="" loading="lazy"><span>Brățări,
+            coif, comori</span><b>Aurul dacilor</b></a>
+          </li>
+          <li>
+            <a href="pagini/monedele-dacilor.html"><img src="imagini/articole/lupta.webp" alt="" loading="lazy"><span>Comerț
+            și bani · sec. IV î.Hr. – sec. I d.Hr.</span><b>Monedele dacilor</b></a>
+          </li>
+          <li>
+            <a href="pagini/provincia-dacia.html"><img src="imagini/articole/harta.svg" alt="" loading="lazy"><span>Provincie
+            romană · 106 – c. 271/275</span><b>Provincia Dacia</b></a>
+          </li>
+          <li>
+            <a href="pagini/orasele-daciei-romane.html"><img src="imagini/articole/columna.webp" alt="" loading="lazy"><span>Colonii
+            și municipii · secolele II–III</span><b>Orașele Daciei romane</b></a>
+          </li>
+          <li>
+            <a href="pagini/alburnus-maior.html"><img src="imagini/articole/mina.webp" alt="" loading="lazy"><span>Roșia
+            Montană · UNESCO 2021</span><b>Aurul de la Alburnus Maior</b></a>
+          </li>
+          <li>
+            <a href="pagini/retragerea-aureliana.html"><img src="imagini/articole/dunare.webp" alt="" loading="lazy"><span>Sfârșitul
+            provinciei · c. 271–275</span><b>Retragerea aureliană</b></a>
+          </li>
+          <li>
+            <a href="pagini/nasterea-limbii-romane.html"><img src="imagini/articole/litere.webp" alt="" loading="lazy"><span>Moștenire
+            · de la latină la română</span><b>Romanizarea și limba română</b></a>
+          </li>
+          <li>
+            <a href="pagini/harta.html"><img src="imagini/articole/harta.svg" alt="" loading="lazy"><span>Instrument ·
+            14 locuri</span><b>Harta interactivă</b></a>
+          </li>
+          <li>
+            <a href="pagini/cronologie.html"><img src="imagini/articole/plecare.webp" alt="" loading="lazy"><span>Instrument
+            · 20 repere</span><b>Cronologia mare</b></a>
+          </li>
+          <li>
+            <a href="pagini/personaje.html"><img src="imagini/articole/pace.webp" alt="" loading="lazy"><span>Instrument
+            · 20 de personaje</span><b>Personaje: cine e cine</b></a>
+          </li>
+          <li>
+            <a href="pagini/glosar.html"><img src="imagini/articole/litere.webp" alt="" loading="lazy"><span>Instrument
+            · 43 de termeni</span><b>Glosar</b></a>
+          </li>
+          <li>
+            <a href="pagini/surse-antice.html"><img src="imagini/articole/inscriptie.webp" alt="" loading="lazy"><span>Instrument
+            · istoricii și pietrele</span><b>Sursele antice: de unde știm?</b></a>
+          </li>
+          <li>
+            <a href="pagini/test-final.html"><img src="imagini/articole/draco.webp" alt="" loading="lazy"><span>Instrument
+            · 15 întrebări</span><b>Testul final</b></a>
+          </li>
+        </ul>
+        <p><a class="buton buton-plin" href="pagini/index.html">Deschide enciclopedia</a></p>
+      </section>
+
+      <section id="recapitulare" class="recapitulare">
+        <header class="titlu-sectiune">
+          <h2>Lecția în <em>60 de secunde</em></h2>
+          <button type="button" class="buton recapitulare-tipar">Tipărește recapitularea</button>
+        </header>
+        <dl class="recapitulare-lista">
+          <div>
+            <dt>Cine</dt>
+            <dd>Dacii lui Decebal (rege 87–106) contra romanilor lui Traian (împărat 98–117).</dd>
+          </div>
+          <div>
+            <dt>Înainte</dt>
+            <dd>
+              Războiul lui Domițian (85/86–88) și pacea din 89: Decebal devine rege clientelar și primește bani.
+            </dd>
+          </div>
+          <div>
+            <dt>De ce</dt>
+            <dd>Sigur: banii plătiți, puterea lui Decebal, siguranța Dunării, prestigiul. Dezbătut: aurul.</dd>
+          </div>
+          <div>
+            <dt>101–102</dt>
+            <dd>Trecerea Dunării, Tapae, atacul din iarnă în Moesia, Adamclisi. Pacea din 102.</dd>
+          </div>
+          <div>
+            <dt>Podul</dt>
+            <dd>Drobeta, Apolodor din Damasc: 20 de pile de piatră, arce de lemn, circa 1 135 m.</dd>
+          </div>
+          <div>
+            <dt>105–106</dt>
+            <dd>Decebal încalcă pacea. În 106 cade Sarmizegetusa Regia, iar Decebal își ia viața.</dd>
+          </div>
+          <div>
+            <dt>Sursele</dt>
+            <dd>Cassius Dio și Columna lui Traian (113), ambele romane. Columna este propagandă.</dd>
+          </div>
+          <div>
+            <dt>După</dt>
+            <dd>
+              Provincia Dacia (Banat, Oltenia, Transilvania), capitala Ulpia Traiana Sarmizegetusa, romanizare.
+              Retragerea aureliană: 271–275.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="surse" class="surse">
+        <header class="titlu-sectiune">
+          <h2>Surse și credite</h2>
+          <p>
+            Fiecare dată, nume și cifră de pe site a fost verificată în cel puțin două surse. Lista completă, cu
+            nivelul de încredere, este în fișierul research.md.
+          </p>
+        </header>
+        <ol class="surse-lista">
+          <li>
+            <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/68*.html" target="_blank" rel="noopener">Cassius
+            Dio, Istoria romană, cartea 68 (traducere Loeb, LacusCurtius)</a>
+          </li>
+          <li>
+            <a href="https://www.britannica.com/place/Dacia" target="_blank" rel="noopener">Encyclopaedia Britannica:
+            Dacia</a>
+          </li>
+          <li>
+            <a href="https://www.britannica.com/biography/Burebista" target="_blank" rel="noopener">Encyclopaedia
+            Britannica: Burebista</a>
+          </li>
+          <li>
+            <a href="https://www.britannica.com/biography/Aurelian" target="_blank" rel="noopener">Encyclopaedia
+            Britannica: Aurelian</a>
+          </li>
+          <li>
+            <a href="https://www.britannica.com/topic/Trajans-Bridge" target="_blank" rel="noopener">Encyclopaedia
+            Britannica: Trajan’s Bridge</a>
+          </li>
+          <li>
+            <a href="https://whc.unesco.org/en/list/906" target="_blank" rel="noopener">UNESCO: Cetățile dacice din
+            Munții Orăștiei</a>
+          </li>
+          <li>
+            <a href="https://www.worldhistory.org/Decebalus/" target="_blank" rel="noopener">World History
+            Encyclopedia: Decebalus</a>
+          </li>
+          <li>
+            <a href="https://www.worldhistory.org/article/1772/legions-of-the-dacian-wars/" target="_blank" rel="noopener">World
+            History Encyclopedia: Legions of the Dacian Wars</a>
+          </li>
+          <li>
+            <a href="https://smarthistory.org/column-of-trajan/" target="_blank" rel="noopener">Smarthistory: Column
+            of Trajan</a>
+          </li>
+          <li>
+            <a href="https://www.nationalgeographic.com/trajan-column/" target="_blank" rel="noopener">National
+            Geographic: Trajan’s Column</a>
+          </li>
+          <li>
+            <a href="https://arts.st-andrews.ac.uk/trajans-column/" target="_blank" rel="noopener">University of St
+            Andrews: Trajan’s Column project</a>
+          </li>
+          <li>
+            <a href="https://www.mnir.ro/istoria-unui-monument/" target="_blank" rel="noopener">Muzeul Național de
+            Istorie a României: Copia Columnei lui Traian</a>
+          </li>
+          <li>
+            <a href="https://penelope.uchicago.edu/encyclopaedia_romana/imperialfora/trajan/apollodorus.html" target="_blank" rel="noopener">Encyclopaedia
+            Romana (Univ. of Chicago): Apollodorus of Damascus</a>
+          </li>
+          <li>
+            <a href="https://structurae.net/en/structures/trajan-s-bridge" target="_blank" rel="noopener">Structurae:
+            Trajan’s Bridge</a>
+          </li>
+          <li>
+            <a href="https://www.cambridge.org/core/journals/journal-of-roman-studies/article/captor-of-decebalus-a-new-inscription-from-philippi/B9D4549A499EC3627C2C3A9419DC6370" target="_blank" rel="noopener">M.
+            Speidel, „The Captor of Decebalus”, Journal of Roman Studies (1970)</a>
+          </li>
+          <li>
+            <a href="https://mek.oszk.hu/03400/03407/html/10.html" target="_blank" rel="noopener">A. Mócsy, „The
+            Dacian Kingdom”, în History of Transylvania</a>
+          </li>
+          <li>
+            <a href="https://www1.leiza.de/transformation/romania/civitates/textengl.htm" target="_blank" rel="noopener">LEIZA:
+            Roman Towns in Dacia</a>
+          </li>
+          <li>
+            <a href="https://bmcr.brynmawr.edu/?p=38037" target="_blank" rel="noopener">Bryn Mawr Classical Review
+            2013.04.27 (coloniștii din Dacia)</a>
+          </li>
+          <li>
+            <a href="https://en.wikipedia.org/wiki/Trajan%27s_Dacian_Wars" target="_blank" rel="noopener">Wikipedia
+            (EN): Trajan’s Dacian Wars — folosită doar ca sursă secundară</a>
+          </li>
+        </ol>
+        <h3>Imagini, fonturi și sunet</h3>
+        <ul class="surse-credite">
+          <li>
+            Reliefurile sunt desene originale în stilul Columnei lui Traian, făcute cu un program scris pentru acest
+            site. Nu sunt fotografii și nu copiază scene de pe Columnă.
+          </li>
+          <li>Fonturi: Cormorant Garamond și Source Sans 3, cu licență liberă (SIL Open Font License).</li>
+          <li>Sunetul de vânt este generat în browser, nu este o înregistrare.</li>
+        </ul>
+      </section>
     </div>
-  </section><section class="why" aria-labelledby="why-h">
-    <h2 id="why-h">De ce a început războiul?</h2>
-    <dl><div><dt>Înfrângerile de sub Domițian <span class="tag tag--sure">Sigur</span></dt><dd>Între 85/86 și 88, dacii au învins două armate romane. Roma nu uitase.</dd></div><div><dt>Pacea din 89 <span class="tag tag--sure">Sigur</span></dt><dd>Decebal devenise rege clientelar și primea bani de la Roma în fiecare an. Traian nu voia să mai plătească.</dd></div><div><dt>Siguranța Dunării <span class="tag tag--sure">Sigur</span></dt><dd>Un regat dac tot mai puternic amenința provinciile romane de la sud de fluviu.</dd></div><div><dt>Prestigiul <span class="tag tag--sure">Sigur</span></dt><dd>Traian voia o victorie mare, care să șteargă rușinea trecutului.</dd></div><div><dt>Aurul și resursele <span class="tag tag--debated">Dezbătut</span></dt><dd>Dacia avea mine de aur. Istoricii nu sunt siguri cât de mult a contat aurul în decizia lui Traian.</dd></div></dl>
-  </section><section class="scene" data-id="dunare" data-focus="0.62" aria-labelledby="sc-dunare">
-    <figure class="scene__stone"><img src="assets/relief/dunare.webp" width="1700" height="780" alt="Relief: legionari cu scuturi dreptunghiulare mărșăluiesc pe un pod de vase; Traian arată drumul." loading="lazy" decoding="async" style="object-position:70% 100%"></figure>
-    <div class="scene__text">
-      <p class="scene__year">101</p>
-      <div><h2 id="sc-dunare">Trecerea Dunării</h2><p>Armata lui Traian trece fluviul pe poduri de vase, pornind din zona Viminacium. Începe primul război.</p><p>Traseul exact este reconstituit de istorici, deci este aproximativ.</p><p><a class="scene__more" href="#l-r1">Primul război</a></p></div>
-    </div>
-  </section><section class="scene" data-id="tapae" data-focus="0.5" aria-labelledby="sc-tapae">
-    <figure class="scene__stone"><img src="assets/relief/tapae.webp" width="1700" height="780" alt="Relief: daci cu săbii curbe și scuturi ovale se luptă cu legionari într-o pădure." loading="lazy" decoding="async" style="object-position:50% 100%"></figure>
-    <div class="scene__text">
-      <p class="scene__year">101</p>
-      <div><h2 id="sc-tapae">Lupta de la Tapae</h2><p>Romanii câștigă o bătălie grea.</p><p>Cassius Dio scrie că, atunci când nu au mai avut bandaje, Traian și-a rupt propriile haine pentru răniți.</p><p><a class="scene__more" href="pagini/batalii.html">Marile bătălii</a></p></div>
-    </div>
-  </section><section class="scene" data-id="pace" data-focus="0.56" aria-labelledby="sc-pace">
-    <figure class="scene__stone"><img src="assets/relief/pace.webp" width="1700" height="780" alt="Relief: doi daci îngenuncheați întind mâinile spre Traian, care stă pe o platformă de piatră." loading="lazy" decoding="async" style="object-position:60% 100%"></figure>
-    <div class="scene__text">
-      <p class="scene__year">102</p>
-      <div><h2 id="sc-pace">O pace grea</h2><p>În iarna 101–102, dacii și aliații lor roxolani atacă la sud de Dunăre și sunt învinși. Decebal cere pace.</p><p>Rămâne rege, dar predă armele și meșterii și își dărâmă cetățile.</p><p><a class="scene__more" href="pagini/primul-razboi.html">Primul război, pe larg</a></p></div>
-    </div>
-  </section><section class="scene" data-id="pod" data-focus="0.55" aria-labelledby="sc-pod">
-    <figure class="scene__stone"><img src="assets/relief/pod.webp" width="1700" height="780" alt="Relief: soldați și un călăreț trec un pod lung cu arce de lemn și pile de piatră." loading="lazy" decoding="async" style="object-position:59% 100%"></figure>
-    <div class="scene__text">
-      <p class="scene__year">103–105</p>
-      <div><h2 id="sc-pod">Podul de la Drobeta</h2><p>Apolodor din Damasc ridică un pod peste Dunăre: 20 de pile de piatră, arce de lemn, circa 1 135 m lungime.</p><p>Armata poate trece fluviul în orice anotimp. Anii construcției sunt aproximativi.</p><p><a class="scene__more" href="pagini/podul-de-la-drobeta.html">Cum a fost construit podul</a></p></div>
-    </div>
-  </section><section class="scene" data-id="asediu" data-focus="0.52" aria-labelledby="sc-asediu">
-    <figure class="scene__stone"><img src="assets/relief/asediu.webp" width="1700" height="780" alt="Relief: soldați romani sub un acoperiș de scuturi ajung la zidul unei cetăți; dacii aruncă pietre și un buștean." loading="lazy" decoding="async" style="object-position:53% 100%"></figure>
-    <div class="scene__text">
-      <p class="scene__year">105–106</p>
-      <div><h2 id="sc-asediu">Cade Sarmizegetusa</h2><p>Decebal nu respectă pacea. Traian pornește din nou, iar în 106 romanii asediază și cuceresc capitala.</p><p>Decebal se retrage în munți și, ca să nu fie prins, își ia viața.</p><p><a class="scene__more" href="pagini/al-doilea-razboi.html">Al doilea război, pe larg</a></p></div>
-    </div>
-  </section><section class="scene" data-id="dupa" data-focus="0.66" aria-labelledby="sc-dupa">
-    <figure class="scene__stone"><img src="assets/relief/dupa.webp" width="1700" height="780" alt="Relief: o familie de daci pleacă la drum cu turma de oi; în spate se vede o clădire romană." loading="lazy" decoding="async" style="object-position:77% 100%"></figure>
-    <div class="scene__text">
-      <p class="scene__year">după 106</p>
-      <div><h2 id="sc-dupa">Ce a rămas</h2><p>O parte din Dacia devine provincie romană. Vin coloniști, apar drumuri, orașe și mine de aur. Dacii liberi rămân în afara ei.</p><p>Pe la 271–275, Aurelian retrage armata și administrația la sud de Dunăre. Istoricii încă discută câți oameni au rămas în nord.</p><p><a class="scene__more" href="#l-provincia">Provincia și romanizarea</a></p></div>
-    </div>
-  </section>
-    <p class="story__note">Atenție la sursă: aproape tot ce știm vine de la învingători. <a href="pagini/columna-lui-traian.html">Columna lui Traian</a> laudă armata romană; nu este o cronică neutră. Reliefurile de aici sunt desene noi, inspirate de stilul ei.</p>
-  </div>
+  </main>
 
-  <div id="lectie" class="learn" tabindex="-1">
-<nav class="learn__nav" aria-label="Secțiunile lecției">
-  <a href="#lectia">Lecția</a><a href="#cronologie">Cronologie</a><a href="#fata-in-fata">Față în față</a><a href="#dictionar">Dicționar</a><a href="#stiai-ca">Știai că…?</a><a href="#test">Test</a><a href="#rezultate">Clasament</a><a href="#enciclopedie">Enciclopedia</a><a href="#recapitulare">În 60 de secunde</a><a href="#surse">Surse</a>
-</nav>
-
-<section class="learn__intro" aria-labelledby="learn-h">
-  <h2 id="learn-h">Lecția, pe <em>îndelete</em></h2>
-  <p>Aici găsești totul scris, cu calm: lecția, o cronologie, un dicționar, curiozități verificate și un test.</p>
-</section>
-
-<section id="lectia" class="lesson" aria-labelledby="lectia-h">
-  <aside class="lesson__toc" aria-label="Cuprinsul lecției">
-    <h2 id="lectia-h">Lecția</h2>
-    <ol><li><a href="#l-lumi">Două lumi</a></li><li><a href="#l-daci">Cum trăiau dacii</a></li><li><a href="#l-cauze">Cauzele</a></li><li><a href="#l-r1">Primul război</a></li><li><a href="#l-pod">Podul</a></li><li><a href="#l-r2">Al doilea război</a></li><li><a href="#l-columna">Columna</a></li><li><a href="#l-provincia">Provincia</a></li></ol>
-  </aside>
-  <article class="lesson__body">
-<h3 id="l-lumi">Două lumi față în față</h3>
-<p>Pe la anul 100 d.Hr., pe o mare porțiune, granița de nord a Imperiului Roman era Dunărea. La sud de fluviu se afla provincia romană Moesia. La nord de fluviu, în Carpați și în jurul lor, trăiau dacii. Autorii greci îi numeau mai des geți, iar istoricii de azi vorbesc adesea despre geto-daci.</p>
-<p>Dacii nu au fost mereu uniți. În secolul I î.Hr., regele <strong>Burebista</strong> a adunat triburile într-un regat mare, dar după moartea lui, în jurul anului 44 î.Hr., regatul s-a împărțit. <strong>Decebal</strong> a devenit rege abia în anul 87 d.Hr., la circa 130 de ani după Burebista. Cei doi nu s-au cunoscut și nu au luptat niciodată împreună.</p>
-
-<h3 id="l-daci">Cum trăiau dacii</h3>
-<p>Inima regatului lui Decebal erau <strong>Munții Orăștiei</strong>. Aici, dacii au construit cetăți pe vârfuri de munte, cu ziduri din blocuri de piatră tăiată, legate cu bârne de lemn. Acest tip de zid se numește <em>murus dacicus</em>. Capitala, <strong>Sarmizegetusa Regia</strong>, se afla la circa 1 200 m altitudine. Lângă ea erau sanctuare din andezit și calcar, printre care un mare sanctuar circular, și o piesă rotundă de andezit numită azi „discul solar”. Istoricii nu sunt siguri la ce foloseau exact aceste sanctuare: pentru ritualuri, poate și pentru măsurarea timpului. Șase dintre aceste cetăți sunt, din 1999, în Patrimoniul Mondial UNESCO.</p>
-<p>Atenție la nume: <strong>Sarmizegetusa Regia</strong> era capitala dacilor, în munți. <strong>Ulpia Traiana Sarmizegetusa</strong> este un oraș roman, construit după cucerire, la circa 40 km distanță. Sunt două locuri diferite.</p>
-<p>Majoritatea dacilor trăiau din agricultură: cultivau grâu, orz și mei. Erau și mineri, meșteri în fier și argint și negustori. La Sarmizegetusa Regia aveau chiar conducte de apă din ceramică. Societatea avea nobili, numiți <em>tarabostes</em>, și oameni de rând, numiți <em>comati</em>. Despre credințele lor știm puțin. Istoricul grec Herodot scria că geții credeau în nemurire și în zeul Zalmoxis, dar istoricii discută și azi ce fel de zeu era acesta. În luptă, dacii purtau un steag deosebit, <strong>draco</strong>: un cap de lup din metal, pe o prăjină, cu o coadă de pânză care se umfla în vânt.</p>
-
-<h3 id="l-cauze">De ce au început războaiele</h3>
-<p>Conflictul a început înainte de Traian. Între anii 85/86 și 88, pe vremea împăratului <strong>Domițian</strong>, dacii au atacat provincia romană Moesia, la sud de Dunăre. Guvernatorul Oppius Sabinus a fost ucis, iar apoi armata lui Cornelius Fuscus a fost înfrântă. În 88, romanii au câștigat o bătălie la Tapae, dar în <strong>89</strong> Domițian a preferat să facă pace. Decebal a devenit <strong>rege clientelar</strong> al Romei: primea bani în fiecare an și chiar meșteri romani.</p>
-<p><strong>Traian</strong>, împărat din 98, nu a mai acceptat această situație. Istoricul antic <strong>Cassius Dio</strong> spune că Traian era nemulțumit de banii plătiți dacilor și de puterea tot mai mare a lui Decebal. Se adăugau siguranța graniței de pe Dunăre și dorința de prestigiu. Istoricii mai discută cât de mult a contat aurul Daciei; acesta este un motiv dezbătut, nu sigur.</p>
-
-<h3 id="l-r1">Primul război (101–102)</h3>
-<p>În 101, Traian a trecut Dunărea pe poduri de vase și a înaintat spre munții dacilor. Traseele exacte sunt reconstituite de istorici, deci sunt aproximative. La <strong>Tapae</strong>, romanii au câștigat o bătălie grea. Cassius Dio povestește că, atunci când nu au mai avut bandaje, Traian și-a rupt propriile haine pentru răniți.</p>
-<p>În iarna 101–102, dacii și aliații lor, <strong>roxolanii</strong>, au atacat Moesia. Romanii i-au învins, iar lângă <strong>Adamclisi</strong>, în Dobrogea de azi, Traian a ridicat mai târziu, în 109, monumentul <em>Tropaeum Traiani</em>. În 102, romanii au înaintat spre Sarmizegetusa Regia și Decebal a cerut pace. Condițiile erau grele: dacii predau armele, mașinile de război și meșterii, dărâmau cetăți și trebuiau să aibă aceiași prieteni și dușmani ca Roma.</p>
-
-<h3 id="l-pod">Podul de la Drobeta</h3>
-<p>Între cele două războaie, arhitectul <strong>Apolodor din Damasc</strong> a construit pentru Traian un pod peste Dunăre, la <strong>Drobeta</strong> (azi Drobeta-Turnu Severin). Podul avea 20 de pile de piatră și arce de lemn și era lung de circa 1 135 m. Unele surse dau cifre puțin diferite. Datorită lui, armata putea trece fluviul în orice anotimp. Mai târziu, împăratul Hadrian a pus să fie demontată partea de lemn. Astăzi se mai văd doar resturi ale pilelor.</p>
-
-<h3 id="l-r2">Al doilea război (105–106)</h3>
-<p>Decebal nu a respectat pacea. Și-a refăcut armele și cetățile, a primit dezertori romani și a ocupat teritorii ale vecinilor săi iazigi. Senatul l-a declarat din nou dușman al Romei, iar în 105 Traian a pornit din nou la război. Cassius Dio povestește că dacii l-au capturat pe comandantul roman Longinus, iar acesta s-a otrăvit, ca să nu poată fi folosit în negocieri.</p>
-<p>În <strong>106</strong>, după un asediu, romanii au cucerit <strong>Sarmizegetusa Regia</strong>. Decebal s-a retras în munți. Când a fost ajuns din urmă de călăreți romani, și-a luat viața ca să nu fie capturat. Piatra funerară a unuia dintre acești călăreți, Tiberius Claudius Maximus, a fost găsită în 1965 în Grecia. La Roma, victoria a fost sărbătorită cu jocuri care au durat 123 de zile.</p>
-
-<h3 id="l-columna">Columna lui Traian: o sursă cu grijă</h3>
-<p>În anul 113, la Roma a fost inaugurată <strong>Columna lui Traian</strong>. În jurul ei se înfășoară o bandă sculptată de circa 190 m, cu 155 de scene și peste 2 600 de personaje. Este cea mai bogată sursă în imagini despre aceste războaie, dar trebuie citită cu grijă: a fost făcută de învingători ca să-l laude pe Traian și armata romană. Este <strong>propagandă</strong>, nu o cronică neutră. De altfel, aproape tot ce știm despre războaie vine din surse romane, mai ales din Cassius Dio, a cărui carte despre Traian s-a păstrat doar în rezumat. O copie completă a Columnei se află la Muzeul Național de Istorie a României, în București.</p>
-
-<h3 id="l-provincia">Provincia Dacia și romanizarea</h3>
-<p>Din 106, o parte din teritoriul dacilor a devenit <strong>provincia romană Dacia</strong>: Banatul, Oltenia și Transilvania. Roma <strong>nu</strong> a cucerit tot teritoriul locuit de daci. Dacii liberi, de exemplu carpii, au rămas în afara provinciei. Capitala a fost <strong>Ulpia Traiana Sarmizegetusa</strong>, oraș nou, iar <strong>Apulum</strong> a devenit centrul militar. Au apărut castre, drumuri și orașe precum Napoca, Porolissum, Drobeta și Romula. În Munții Apuseni, romanii au exploatat minele de aur, cu mineri aduși din Dalmația.</p>
-<p>Traian a adus coloniști „din toată lumea romană”, după cum scria Eutropius. Așa a început <strong>romanizarea</strong>: un proces lung prin care oamenii din provincie au preluat limba latină, legile, religia și obiceiurile romane. Din latina vorbită s-a format, în secolele următoare, limba română.</p>
-<p>Pe la <strong>271–275</strong>, împăratul <strong>Aurelian</strong> a retras armata și administrația romană la sud de Dunăre. Istoricii nu sunt de acord cât de mulți oameni au rămas la nord de fluviu și cum exact s-a format poporul român. Este una dintre întrebările încă discutate ale istoriei noastre.</p>
-</article>
-</section>
-
-<section id="cronologie" class="tl" aria-labelledby="tl-h">
-  <header class="sec-head"><h2 id="tl-h">Cronologie</h2><p>Alege un an. Poți folosi și săgețile de la tastatură.</p></header>
-  <div class="tl__track"><ol class="tl__list" role="list"><li style="--x:0"><button type="button" class="tl__dot" data-i="0" aria-pressed="true" aria-controls="tl-detail"><span class="tl__year">c. 82–44 î.Hr.</span><span class="tl__name">Burebista</span></button></li><li style="--x:1"><button type="button" class="tl__dot" data-i="1" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">85/86–88</span><span class="tl__name">Războiul lui Domițian</span></button></li><li style="--x:1.4"><button type="button" class="tl__dot" data-i="2" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">87</span><span class="tl__name">Decebal devine rege</span></button></li><li style="--x:2"><button type="button" class="tl__dot" data-i="3" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">89</span><span class="tl__name">Pacea lui Domițian</span></button></li><li style="--x:3"><button type="button" class="tl__dot" data-i="4" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">98</span><span class="tl__name">Traian, împărat</span></button></li><li style="--x:4"><button type="button" class="tl__dot" data-i="5" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">101</span><span class="tl__name">Începe primul război</span></button></li><li style="--x:4.6"><button type="button" class="tl__dot" data-i="6" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">101–102</span><span class="tl__name">Atacul din iarnă</span></button></li><li style="--x:5.2"><button type="button" class="tl__dot" data-i="7" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">102</span><span class="tl__name">Pacea din 102</span></button></li><li style="--x:6"><button type="button" class="tl__dot" data-i="8" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">c. 103–105</span><span class="tl__name">Podul de la Drobeta</span></button></li><li style="--x:6.8"><button type="button" class="tl__dot" data-i="9" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">105</span><span class="tl__name">Începe al doilea război</span></button></li><li style="--x:7.6"><button type="button" class="tl__dot" data-i="10" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">106</span><span class="tl__name">Căderea Sarmizegetusei</span></button></li><li style="--x:8.3"><button type="button" class="tl__dot" data-i="11" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">c. 106–110</span><span class="tl__name">Ulpia Traiana Sarmizegetusa</span></button></li><li style="--x:8.9"><button type="button" class="tl__dot" data-i="12" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">109</span><span class="tl__name">Tropaeum Traiani</span></button></li><li style="--x:9.5"><button type="button" class="tl__dot" data-i="13" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">113</span><span class="tl__name">Columna lui Traian</span></button></li><li style="--x:11"><button type="button" class="tl__dot" data-i="14" aria-pressed="false" aria-controls="tl-detail" tabindex="-1"><span class="tl__year">c. 271–275</span><span class="tl__name">Retragerea aureliană</span></button></li></ol></div>
-  <div class="tl__detail" id="tl-detail" aria-live="polite"><p class="tl__dyear">c. 82–44 î.Hr.</p><h3>Burebista</h3><p>Regele Burebista unește triburile dacilor într-un regat mare. După moartea lui, regatul se împarte.</p></div>
-</section>
-
-<section id="fata-in-fata" class="cmp" aria-labelledby="cmp-h">
-  <header class="sec-head"><h2 id="cmp-h">Decebal și <em>Traian</em></h2><p>Trage de mâner ca să vezi mai bine una dintre părți. Pe telefon sau cu tastatura, folosește cursorul de sub tabel.</p></header>
-  <div class="cmp__stage" style="--split:50%">
-    <div class="cmp__side cmp__side--l"><p class="cmp__role">Rege al dacilor</p><img class="cmp__art" src="assets/art/king.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><h3>Decebal</h3><dl><div class="cmp__row"><dt>A condus</dt><dd>87–106 d.Hr.</dd></div><div class="cmp__row"><dt>Capitala</dt><dd>Sarmizegetusa Regia, în Munții Orăștiei</dd></div><div class="cmp__row"><dt>Ce voia</dt><dd>Un regat puternic și liber, cu cetăți și aliați</dd></div><div class="cmp__row"><dt>Puncte tari</dt><dd>Cetăți pe munte, cunoașterea terenului, aliați roxolani</dd></div><div class="cmp__row"><dt>Cum îl cunoaștem</dt><dd>Aproape numai din surse romane: Cassius Dio și Columna</dd></div><div class="cmp__row"><dt>Finalul</dt><dd>În 106 își ia viața ca să nu fie capturat</dd></div></dl></div>
-    <div class="cmp__side cmp__side--r"><p class="cmp__role">Împărat roman</p><img class="cmp__art" src="assets/art/emperor.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><h3>Traian</h3><dl><div class="cmp__row"><dt>A condus</dt><dd>98–117 d.Hr.</dd></div><div class="cmp__row"><dt>Capitala</dt><dd>Roma</dd></div><div class="cmp__row"><dt>Ce voia</dt><dd>Siguranța Dunării, oprirea plăților, prestigiu</dd></div><div class="cmp__row"><dt>Puncte tari</dt><dd>Legiuni disciplinate, ingineri, drumuri, podul de la Drobeta</dd></div><div class="cmp__row"><dt>Cum îl cunoaștem</dt><dd>Din surse romane, monede, inscripții și monumente</dd></div><div class="cmp__row"><dt>Finalul</dt><dd>Moare în 117; Columna din 113 îi laudă victoria</dd></div></dl></div>
-    <div class="cmp__handle" aria-hidden="true"><span></span></div>
-  </div>
-  <label class="cmp__range"><span>Echilibru între Decebal și Traian</span><input type="range" min="15" max="85" value="50" step="1"></label>
-</section>
-
-<section id="dictionar" class="dict" aria-labelledby="dict-h">
-  <header class="sec-head"><h2 id="dict-h">Dicționar</h2>
-  <label class="dict__search"><span>Caută un termen</span><input type="search" name="termen" autocomplete="off" spellcheck="false" placeholder="de exemplu, castru…"></label></header>
-  <dl class="dict__list"><div class="dict__item"><dt>Castru</dt><dd>Tabără militară romană, fortificată, cu ziduri, porți și drumuri drepte în interior.</dd></div><div class="dict__item"><dt>Legiune</dt><dd>Mare unitate a armatei romane, formată din soldați cetățeni romani.</dd></div><div class="dict__item"><dt>Provincie</dt><dd>Teritoriu cucerit de Roma și condus de un guvernator trimis de la Roma.</dd></div><div class="dict__item"><dt>Colonie</dt><dd>Oraș nou întemeiat de romani, unde se așezau cetățeni romani, de exemplu foști soldați.</dd></div><div class="dict__item"><dt>Stat clientelar</dt><dd>Stat cu rege propriu, dar care depinde de un stat mai puternic și îi ascultă politica. Așa a fost Dacia după pacea din 89.</dd></div><div class="dict__item"><dt>Romanizare</dt><dd>Procesul lung prin care o populație preia limba latină, legile, religia și obiceiurile romane.</dd></div><div class="dict__item"><dt>Propagandă</dt><dd>Imagini sau texte făcute ca să-i convingă pe oameni de un punct de vedere, de exemplu că împăratul e un mare învingător.</dd></div><div class="dict__item"><dt>Draco</dt><dd>Steagul de luptă al dacilor: un cap de lup din metal, pe o prăjină, cu o coadă de pânză.</dd></div><div class="dict__item"><dt>Murus dacicus</dt><dd>Zid dacic din blocuri de piatră tăiată, legate între ele cu bârne de lemn.</dd></div><div class="dict__item"><dt>Sanctuar</dt><dd>Loc sacru, folosit pentru ritualuri religioase.</dd></div></dl>
-  <p class="dict__empty" hidden>Niciun termen găsit. Încearcă alt cuvânt.</p>
-</section>
-
-<section id="stiai-ca" class="facts" aria-labelledby="facts-h">
-  <header class="sec-head"><h2 id="facts-h">Știai <em>că…?</em></h2><p>Șase lucruri verificate. Apasă pe o carte ca s-o întorci.</p></header>
-  <ul class="facts__grid"><li class="fact fact--wide"><button type="button" class="fact__btn" aria-pressed="false"><span class="fact__face fact__front"><img class="fact__art" src="assets/art/emperor.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span class="fact__k" aria-hidden="true">1</span><span class="fact__t">Un împărat fără haine de rezervă</span><span class="fact__hint">Întoarce</span></span><span class="fact__face fact__back">La Tapae, când nu au mai avut bandaje, Traian și-a rupt propriile haine pentru răniți. Așa povestește Cassius Dio.</span></button></li><li class="fact fact--tall"><button type="button" class="fact__btn" aria-pressed="false"><span class="fact__face fact__front"><img class="fact__art" src="assets/art/falx.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span class="fact__k" aria-hidden="true">2</span><span class="fact__t">Un mesaj pe o ciupercă</span><span class="fact__hint">Întoarce</span></span><span class="fact__face fact__back">Cassius Dio scrie că, înainte de Tapae, aliații dacilor i-au trimis lui Traian un mesaj scris pe o ciupercă uriașă. Este o anecdotă antică.</span></button></li><li class="fact fact--norm"><button type="button" class="fact__btn" aria-pressed="false"><span class="fact__face fact__front"><img class="fact__art" src="assets/art/duel.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span class="fact__k" aria-hidden="true">3</span><span class="fact__t">Mormântul unui călăreț</span><span class="fact__hint">Întoarce</span></span><span class="fact__face fact__back">Piatra funerară a lui Tiberius Claudius Maximus, călărețul care l-a ajuns din urmă pe Decebal, a fost găsită în 1965, în Grecia.</span></button></li><li class="fact fact--norm"><button type="button" class="fact__btn" aria-pressed="false"><span class="fact__face fact__front"><img class="fact__art" src="assets/art/column.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span class="fact__k" aria-hidden="true">4</span><span class="fact__t">Columna, la București</span><span class="fact__hint">Întoarce</span></span><span class="fact__face fact__back">O copie completă a Columnei lui Traian se află la Muzeul Național de Istorie a României.</span></button></li><li class="fact fact--tall"><button type="button" class="fact__btn" aria-pressed="false"><span class="fact__face fact__front"><img class="fact__art" src="assets/art/bridge.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span class="fact__k" aria-hidden="true">5</span><span class="fact__t">Un pod demontat de un împărat</span><span class="fact__hint">Întoarce</span></span><span class="fact__face fact__back">Hadrian, urmașul lui Traian, a pus să fie demontată partea de lemn a podului, de teamă că dușmanii l-ar putea folosi.</span></button></li><li class="fact fact--wide"><button type="button" class="fact__btn" aria-pressed="false"><span class="fact__face fact__front"><img class="fact__art" src="assets/art/legion.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span class="fact__k" aria-hidden="true">6</span><span class="fact__t">123 de zile de sărbătoare</span><span class="fact__hint">Întoarce</span></span><span class="fact__face fact__back">După victoria din 106, la Roma au avut loc jocuri care au durat 123 de zile, scrie Cassius Dio.</span></button></li></ul>
-</section>
-
-<section id="test" class="quiz" aria-labelledby="quiz-h">
-  <header class="sec-head"><h2 id="quiz-h">Testează-te</h2><p>Zece întrebări. Afli imediat dacă ai răspuns corect și de ce.</p></header>
-  <div class="quiz__bar" aria-hidden="true"><span></span></div>
-  <form class="quiz__form" novalidate><fieldset class="q" data-i="0" data-type="mc">
-      <legend><span class="q__n">Întrebarea 1 din 10. Alege răspunsul</span><span class="q__text">Care împărat roman a cucerit Dacia lui Decebal?</span></legend>
-      <div class="q__opts q__opts--mc"><button type="button" class="q__opt" data-k="0">Domițian</button><button type="button" class="q__opt" data-k="1">Traian</button><button type="button" class="q__opt" data-k="2">Aurelian</button><button type="button" class="q__opt" data-k="3">Hadrian</button></div>
-      <div class="q__fb" aria-live="polite"></div>
-    </fieldset><fieldset class="q" data-i="1" data-type="tf" hidden>
-      <legend><span class="q__n">Întrebarea 2 din 10. Adevărat sau fals</span><span class="q__text">Burebista și Decebal au luptat împreună împotriva romanilor.</span></legend>
-      <div class="q__opts q__opts--tf"><button type="button" class="q__opt" data-k="0">Adevărat</button><button type="button" class="q__opt" data-k="1">Fals</button></div>
-      <div class="q__fb" aria-live="polite"></div>
-    </fieldset><fieldset class="q" data-i="2" data-type="year" hidden>
-      <legend><span class="q__n">Întrebarea 3 din 10. Alege anii</span><span class="q__text">În ce ani a avut loc primul război daco-roman?</span></legend>
-      <div class="q__opts q__opts--year"><button type="button" class="q__opt" data-k="0">86–89</button><button type="button" class="q__opt" data-k="1">101–102</button><button type="button" class="q__opt" data-k="2">105–106</button><button type="button" class="q__opt" data-k="3">271–275</button></div>
-      <div class="q__fb" aria-live="polite"></div>
-    </fieldset><fieldset class="q" data-i="3" data-type="mc" hidden>
-      <legend><span class="q__n">Întrebarea 4 din 10. Alege răspunsul</span><span class="q__text">Unde se afla capitala lui Decebal?</span></legend>
-      <div class="q__opts q__opts--mc"><button type="button" class="q__opt" data-k="0">Ulpia Traiana Sarmizegetusa</button><button type="button" class="q__opt" data-k="1">Apulum</button><button type="button" class="q__opt" data-k="2">Sarmizegetusa Regia</button><button type="button" class="q__opt" data-k="3">Drobeta</button></div>
-      <div class="q__fb" aria-live="polite"></div>
-    </fieldset><fieldset class="q" data-i="4" data-type="mc" hidden>
-      <legend><span class="q__n">Întrebarea 5 din 10. Alege răspunsul</span><span class="q__text">Ce motiv al războiului îl dă chiar istoricul antic Cassius Dio?</span></legend>
-      <div class="q__opts q__opts--mc"><button type="button" class="q__opt" data-k="0">Aurul din Munții Apuseni</button><button type="button" class="q__opt" data-k="1">Banii plătiți anual dacilor și puterea tot mai mare a lui Decebal</button><button type="button" class="q__opt" data-k="2">O ceartă între Traian și Burebista</button><button type="button" class="q__opt" data-k="3">Construirea podului de la Drobeta</button></div>
-      <div class="q__fb" aria-live="polite"></div>
-    </fieldset><fieldset class="q" data-i="5" data-type="mc" hidden>
-      <legend><span class="q__n">Întrebarea 6 din 10. Alege răspunsul</span><span class="q__text">Ce cerea pacea din 102?</span></legend>
-      <div class="q__opts q__opts--mc"><button type="button" class="q__opt" data-k="0">Ca Roma să plătească dacilor</button><button type="button" class="q__opt" data-k="1">Ca Dacia să devină imediat provincie</button><button type="button" class="q__opt" data-k="2">Ca dacii să predea armele și meșterii și să-și dărâme cetățile</button><button type="button" class="q__opt" data-k="3">Ca Decebal să plece la Roma</button></div>
-      <div class="q__fb" aria-live="polite"></div>
-    </fieldset><fieldset class="q" data-i="6" data-type="mc" hidden>
-      <legend><span class="q__n">Întrebarea 7 din 10. Alege răspunsul</span><span class="q__text">Ce a construit Apolodor din Damasc la Drobeta?</span></legend>
-      <div class="q__opts q__opts--mc"><button type="button" class="q__opt" data-k="0">Un pod peste Dunăre</button><button type="button" class="q__opt" data-k="1">Columna lui Traian</button><button type="button" class="q__opt" data-k="2">Un sanctuar circular</button><button type="button" class="q__opt" data-k="3">Monumentul de la Adamclisi</button></div>
-      <div class="q__fb" aria-live="polite"></div>
-    </fieldset><fieldset class="q" data-i="7" data-type="tf" hidden>
-      <legend><span class="q__n">Întrebarea 8 din 10. Adevărat sau fals</span><span class="q__text">Columna lui Traian este o cronică neutră a războaielor.</span></legend>
-      <div class="q__opts q__opts--tf"><button type="button" class="q__opt" data-k="0">Adevărat</button><button type="button" class="q__opt" data-k="1">Fals</button></div>
-      <div class="q__fb" aria-live="polite"></div>
-    </fieldset><fieldset class="q" data-i="8" data-type="tf" hidden>
-      <legend><span class="q__n">Întrebarea 9 din 10. Adevărat sau fals</span><span class="q__text">Romanii au cucerit tot teritoriul locuit de daci.</span></legend>
-      <div class="q__opts q__opts--tf"><button type="button" class="q__opt" data-k="0">Adevărat</button><button type="button" class="q__opt" data-k="1">Fals</button></div>
-      <div class="q__fb" aria-live="polite"></div>
-    </fieldset><fieldset class="q" data-i="9" data-type="mc" hidden>
-      <legend><span class="q__n">Întrebarea 10 din 10. Alege răspunsul</span><span class="q__text">Cine a retras armata și administrația romană din Dacia, pe la 271–275?</span></legend>
-      <div class="q__opts q__opts--mc"><button type="button" class="q__opt" data-k="0">Traian</button><button type="button" class="q__opt" data-k="1">Decebal</button><button type="button" class="q__opt" data-k="2">Aurelian</button><button type="button" class="q__opt" data-k="3">Domițian</button></div>
-      <div class="q__fb" aria-live="polite"></div>
-    </fieldset>
-    <div class="quiz__nav"><button type="button" class="btn btn--primary quiz__next" disabled>Întrebarea următoare</button></div>
-  </form>
-  <div class="quiz__result" hidden aria-live="polite"><p class="quiz__score"></p><p class="quiz__msg"></p>
-    <form class="quiz__save" hidden novalidate>
-      <label for="q-name">Numele tău, pentru clasamentul clasei</label>
-      <div class="quiz__saverow"><input id="q-name" name="nume" type="text" autocomplete="nickname" maxlength="40" spellcheck="false" placeholder="de exemplu, Ana M.…"><button type="submit" class="btn btn--primary">Salvează rezultatul</button></div>
-      <p class="quiz__saved" aria-live="polite"></p>
-    </form>
-    <button type="button" class="btn quiz__retry">Reia testul</button></div>
-</section>
-
-<section id="rezultate" class="board" aria-labelledby="board-h">
-  <header class="sec-head"><h2 id="board-h">Clasamentul <em>clasei</em></h2><p>Primele 10 rezultate salvate și cât de grele au fost întrebările pentru toată clasa.</p></header>
-  <div class="board__body" hidden>
-    <ol class="board__list"></ol>
-    <p class="board__empty" hidden>Încă nu a salvat nimeni un rezultat. Fă testul și fii primul.</p>
-    <dl class="board__stats"></dl>
-  </div>
-  <p class="board__off">Clasamentul funcționează când site-ul este pornit cu serverul inclus (comanda <code>npm start</code>). Deschis direct din fișier, testul merge, dar rezultatele nu se salvează.</p>
-</section>
-
-<section id="enciclopedie" class="enc" aria-labelledby="enc-h">
-  <header class="sec-head"><h2 id="enc-h">Mergi <em>mai departe</em></h2><p>31 de pagini verificate despre oameni, bătălii, cetăți, credințe și provincia romană. Fiecare are un mini-test.</p></header>
-  <ul class="enc__list"><li><a href="pagini/burebista.html"><img src="assets/art/burebista.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Rege al geto-dacilor · c. 82–44 î.Hr.</span><b>Burebista</b></a></li><li><a href="pagini/decebal.html"><img src="assets/art/king.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Rege al dacilor · c. 87–106 d.Hr.</span><b>Decebal</b></a></li><li><a href="pagini/traian.html"><img src="assets/art/emperor.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Împărat roman · 98–117 d.Hr.</span><b>Traian</b></a></li><li><a href="pagini/apolodor.html"><img src="assets/art/bridge.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Arhitect și inginer · secolul II</span><b>Apolodor din Damasc</b></a></li><li><a href="pagini/razboiul-lui-domitian.html"><img src="assets/art/draco.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Preludiul · 85/86–89 d.Hr.</span><b>Războiul lui Domițian</b></a></li><li><a href="pagini/primul-razboi.html"><svg viewBox="0 0 800 600" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs>
-<radialGradient id="pg-glow" cx="55%" cy="42%" r="62%"><stop offset="0" stop-color="#E0B252" stop-opacity=".30"/><stop offset="1" stop-color="#E0B252" stop-opacity="0"/></radialGradient>
-<radialGradient id="pg-ember" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#E2541B" stop-opacity=".35"/><stop offset="1" stop-color="#E2541B" stop-opacity="0"/></radialGradient>
-<linearGradient id="pg-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c97a"/><stop offset=".45" stop-color="#A8733A"/><stop offset="1" stop-color="#4a2f16"/></linearGradient>
-<linearGradient id="pg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3a0"/><stop offset=".5" stop-color="#E0B252"/><stop offset="1" stop-color="#8a5a1c"/></linearGradient>
-<linearGradient id="pg-marble" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4eee4"/><stop offset="1" stop-color="#bfb39e"/></linearGradient>
-<linearGradient id="pg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1712"/><stop offset="1" stop-color="#3a2a16"/></linearGradient>
-</defs><rect width="800" height="600" fill="#120f0c"/>
-  <path d="M142.8 370.6 L122.2 314.7 L146.2 246.1 L207.9 177.5 L255.9 128.5 L304.0 113.8 L358.8 133.4 L420.6 167.7 L458.3 226.5 L444.6 275.5 L372.6 295.1 L362.3 349.0 L357.5 407.8 L355.4 470.5 L304.0 464.6 L258.0 448.0 L239.5 385.3 L197.6 393.1 L166.8 385.3 L142.8 370.6 Z" fill="#A8733A" opacity=".28" stroke="#E0B252" stroke-width="2"/>
-  <path d="M159.9 373.5 L201.1 344.1 L242.2 314.7 L297.1 307.8 L365.7 300.0 L427.4 307.8 L475.5 298.0 L506.3 265.7 L492.6 206.9 L465.2 155.0 L434.3 104.0 L400.0 59.9 L352.0 20.7 L283.4 6.0" fill="none" stroke="#5f5242" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-  <path d="M29.6 349.0 L87.9 366.6 L139.3 373.5 L166.8 385.3 L197.6 393.1 L228.5 386.2 L239.5 385.3 L252.5 417.6 L258.0 448.0 L304.0 464.6 L365.7 474.4 L425.4 483.3 L466.5 458.8 L512.5 440.1 L559.8 430.3 L607.9 413.7 L605.8 363.7 L603.7 322.5 L619.5 307.8 L660.7 331.4 L695.0 329.4 L719.0 329.4" fill="none" stroke="#E0B252" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M647.0 545.0 L648.3 496.0 L651.8 447.0 L651.1 407.8 L664.1 373.5 L684.7 353.9 L719.0 344.1 L725.8 314.7 L756.7 260.8 L784.2 211.8" fill="none" stroke="#6d8a8a" stroke-width="3"/><circle cx="284" cy="288" r="7" fill="#E2541B" stroke="#0B0A09" stroke-width="2"/><circle cx="248" cy="299" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="302" cy="244" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="304" cy="176" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="275" cy="135" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="239" cy="385" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="361" cy="435" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="315" cy="196" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="602" cy="438" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/></svg><span>Războiul I · 101–102 d.Hr.</span><b>Primul război (101–102)</b></a></li><li><a href="pagini/al-doilea-razboi.html"><img src="assets/art/fortress.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Războiul II · 105–106 d.Hr.</span><b>Al doilea război (105–106)</b></a></li><li><a href="pagini/batalii.html"><img src="assets/art/legion.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Patru momente decisive · 88–106</span><b>Marile bătălii</b></a></li><li><a href="pagini/sarmizegetusa-regia.html"><img src="assets/art/sanctuary.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Capitala dacică · Munții Orăștiei</span><b>Sarmizegetusa Regia</b></a></li><li><a href="pagini/cetatile-din-muntii-orastiei.html"><img src="assets/art/fortress.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Patrimoniu UNESCO · 6 cetăți</span><b>Cetățile din Munții Orăștiei</b></a></li><li><a href="pagini/podul-de-la-drobeta.html"><img src="assets/art/bridge.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Podul lui Traian · 103–105 d.Hr.</span><b>Podul de la Drobeta</b></a></li><li><a href="pagini/columna-lui-traian.html"><img src="assets/art/column.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Roma · inaugurată în 113 d.Hr.</span><b>Columna lui Traian</b></a></li><li><a href="pagini/tropaeum-traiani.html"><img src="assets/art/trophy.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Adamclisi · terminat c. 109 d.Hr.</span><b>Tropaeum Traiani</b></a></li><li><a href="pagini/draco.html"><img src="assets/art/draco.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Steag de luptă · Columna lui Traian</span><b>Stindardul draco</b></a></li><li><a href="pagini/armata-romana.html"><img src="assets/art/legion.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Legiuni și auxiliari · 101–106</span><b>Armata romană</b></a></li><li><a href="pagini/armata-dacica.html"><img src="assets/art/falx.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Falci, cetăți și aliați</span><b>Armata dacică</b></a></li><li><a href="pagini/religia-dacilor.html"><img src="assets/art/sanctuary.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Credințe · după Herodot și Strabon</span><b>Zalmoxis și religia dacilor</b></a></li><li><a href="pagini/viata-dacilor.html"><img src="assets/art/village.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Case, meșteșuguri, limbă</span><b>Viața de zi cu zi a dacilor</b></a></li><li><a href="pagini/aurul-dacilor.html"><img src="assets/art/bracelet.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Brățări, coif, comori</span><b>Aurul dacilor</b></a></li><li><a href="pagini/monedele-dacilor.html"><img src="assets/art/duel.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Comerț și bani · sec. IV î.Hr. – sec. I d.Hr.</span><b>Monedele dacilor</b></a></li><li><a href="pagini/provincia-dacia.html"><svg viewBox="0 0 800 600" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs>
-<radialGradient id="pg-glow" cx="55%" cy="42%" r="62%"><stop offset="0" stop-color="#E0B252" stop-opacity=".30"/><stop offset="1" stop-color="#E0B252" stop-opacity="0"/></radialGradient>
-<radialGradient id="pg-ember" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#E2541B" stop-opacity=".35"/><stop offset="1" stop-color="#E2541B" stop-opacity="0"/></radialGradient>
-<linearGradient id="pg-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c97a"/><stop offset=".45" stop-color="#A8733A"/><stop offset="1" stop-color="#4a2f16"/></linearGradient>
-<linearGradient id="pg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3a0"/><stop offset=".5" stop-color="#E0B252"/><stop offset="1" stop-color="#8a5a1c"/></linearGradient>
-<linearGradient id="pg-marble" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4eee4"/><stop offset="1" stop-color="#bfb39e"/></linearGradient>
-<linearGradient id="pg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1712"/><stop offset="1" stop-color="#3a2a16"/></linearGradient>
-</defs><rect width="800" height="600" fill="#120f0c"/>
-  <path d="M142.8 370.6 L122.2 314.7 L146.2 246.1 L207.9 177.5 L255.9 128.5 L304.0 113.8 L358.8 133.4 L420.6 167.7 L458.3 226.5 L444.6 275.5 L372.6 295.1 L362.3 349.0 L357.5 407.8 L355.4 470.5 L304.0 464.6 L258.0 448.0 L239.5 385.3 L197.6 393.1 L166.8 385.3 L142.8 370.6 Z" fill="#A8733A" opacity=".28" stroke="#E0B252" stroke-width="2"/>
-  <path d="M159.9 373.5 L201.1 344.1 L242.2 314.7 L297.1 307.8 L365.7 300.0 L427.4 307.8 L475.5 298.0 L506.3 265.7 L492.6 206.9 L465.2 155.0 L434.3 104.0 L400.0 59.9 L352.0 20.7 L283.4 6.0" fill="none" stroke="#5f5242" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-  <path d="M29.6 349.0 L87.9 366.6 L139.3 373.5 L166.8 385.3 L197.6 393.1 L228.5 386.2 L239.5 385.3 L252.5 417.6 L258.0 448.0 L304.0 464.6 L365.7 474.4 L425.4 483.3 L466.5 458.8 L512.5 440.1 L559.8 430.3 L607.9 413.7 L605.8 363.7 L603.7 322.5 L619.5 307.8 L660.7 331.4 L695.0 329.4 L719.0 329.4" fill="none" stroke="#E0B252" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M647.0 545.0 L648.3 496.0 L651.8 447.0 L651.1 407.8 L664.1 373.5 L684.7 353.9 L719.0 344.1 L725.8 314.7 L756.7 260.8 L784.2 211.8" fill="none" stroke="#6d8a8a" stroke-width="3"/><circle cx="284" cy="288" r="7" fill="#E2541B" stroke="#0B0A09" stroke-width="2"/><circle cx="248" cy="299" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="302" cy="244" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="304" cy="176" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="275" cy="135" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="239" cy="385" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="361" cy="435" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="315" cy="196" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="602" cy="438" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/></svg><span>Provincie romană · 106 – c. 271/275</span><b>Provincia Dacia</b></a></li><li><a href="pagini/orasele-daciei-romane.html"><img src="assets/art/column.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Colonii și municipii · secolele II–III</span><b>Orașele Daciei romane</b></a></li><li><a href="pagini/alburnus-maior.html"><img src="assets/art/mine.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Roșia Montană · UNESCO 2021</span><b>Aurul de la Alburnus Maior</b></a></li><li><a href="pagini/retragerea-aureliana.html"><img src="assets/art/river.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Sfârșitul provinciei · c. 271–275</span><b>Retragerea aureliană</b></a></li><li><a href="pagini/nasterea-limbii-romane.html"><img src="assets/art/letters.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Moștenire · de la latină la română</span><b>Romanizarea și limba română</b></a></li><li><a href="pagini/harta.html"><svg viewBox="0 0 800 600" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs>
-<radialGradient id="pg-glow" cx="55%" cy="42%" r="62%"><stop offset="0" stop-color="#E0B252" stop-opacity=".30"/><stop offset="1" stop-color="#E0B252" stop-opacity="0"/></radialGradient>
-<radialGradient id="pg-ember" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#E2541B" stop-opacity=".35"/><stop offset="1" stop-color="#E2541B" stop-opacity="0"/></radialGradient>
-<linearGradient id="pg-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c97a"/><stop offset=".45" stop-color="#A8733A"/><stop offset="1" stop-color="#4a2f16"/></linearGradient>
-<linearGradient id="pg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3a0"/><stop offset=".5" stop-color="#E0B252"/><stop offset="1" stop-color="#8a5a1c"/></linearGradient>
-<linearGradient id="pg-marble" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4eee4"/><stop offset="1" stop-color="#bfb39e"/></linearGradient>
-<linearGradient id="pg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1712"/><stop offset="1" stop-color="#3a2a16"/></linearGradient>
-</defs><rect width="800" height="600" fill="#120f0c"/>
-  <path d="M142.8 370.6 L122.2 314.7 L146.2 246.1 L207.9 177.5 L255.9 128.5 L304.0 113.8 L358.8 133.4 L420.6 167.7 L458.3 226.5 L444.6 275.5 L372.6 295.1 L362.3 349.0 L357.5 407.8 L355.4 470.5 L304.0 464.6 L258.0 448.0 L239.5 385.3 L197.6 393.1 L166.8 385.3 L142.8 370.6 Z" fill="#A8733A" opacity=".28" stroke="#E0B252" stroke-width="2"/>
-  <path d="M159.9 373.5 L201.1 344.1 L242.2 314.7 L297.1 307.8 L365.7 300.0 L427.4 307.8 L475.5 298.0 L506.3 265.7 L492.6 206.9 L465.2 155.0 L434.3 104.0 L400.0 59.9 L352.0 20.7 L283.4 6.0" fill="none" stroke="#5f5242" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
-  <path d="M29.6 349.0 L87.9 366.6 L139.3 373.5 L166.8 385.3 L197.6 393.1 L228.5 386.2 L239.5 385.3 L252.5 417.6 L258.0 448.0 L304.0 464.6 L365.7 474.4 L425.4 483.3 L466.5 458.8 L512.5 440.1 L559.8 430.3 L607.9 413.7 L605.8 363.7 L603.7 322.5 L619.5 307.8 L660.7 331.4 L695.0 329.4 L719.0 329.4" fill="none" stroke="#E0B252" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M647.0 545.0 L648.3 496.0 L651.8 447.0 L651.1 407.8 L664.1 373.5 L684.7 353.9 L719.0 344.1 L725.8 314.7 L756.7 260.8 L784.2 211.8" fill="none" stroke="#6d8a8a" stroke-width="3"/><circle cx="284" cy="288" r="7" fill="#E2541B" stroke="#0B0A09" stroke-width="2"/><circle cx="248" cy="299" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="302" cy="244" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="304" cy="176" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="275" cy="135" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="239" cy="385" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="361" cy="435" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="315" cy="196" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/><circle cx="602" cy="438" r="7" fill="#E9E1D3" stroke="#0B0A09" stroke-width="2"/></svg><span>Instrument · 14 locuri</span><b>Harta interactivă</b></a></li><li><a href="pagini/cronologie.html"><img src="assets/art/timeline.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Instrument · 20 repere</span><b>Cronologia mare</b></a></li><li><a href="pagini/personaje.html"><img src="assets/art/people.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Instrument · 20 de personaje</span><b>Personaje: cine e cine</b></a></li><li><a href="pagini/glosar.html"><img src="assets/art/letters.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Instrument · 43 de termeni</span><b>Glosar</b></a></li><li><a href="pagini/surse-antice.html"><img src="assets/art/scroll.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Instrument · istoricii și pietrele</span><b>Sursele antice: de unde știm?</b></a></li><li><a href="pagini/test-final.html"><img src="assets/art/draco.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><span>Instrument · 15 întrebări</span><b>Testul final</b></a></li></ul>
-  <p><a class="btn btn--primary" href="pagini/index.html">Deschide enciclopedia</a></p>
-</section>
-
-<section id="recapitulare" class="recap" aria-labelledby="recap-h">
-  <header class="sec-head"><h2 id="recap-h">Lecția în <em>60 de secunde</em></h2><button type="button" class="btn recap__print">Tipărește recapitularea</button></header>
-  <dl class="recap__list"><div><dt>Cine</dt><dd>Dacii lui Decebal (rege 87–106) contra romanilor lui Traian (împărat 98–117).</dd></div><div><dt>Înainte</dt><dd>Războiul lui Domițian (85/86–88) și pacea din 89: Decebal devine rege clientelar și primește bani.</dd></div><div><dt>De ce</dt><dd>Sigur: banii plătiți, puterea lui Decebal, siguranța Dunării, prestigiul. Dezbătut: aurul.</dd></div><div><dt>101–102</dt><dd>Trecerea Dunării, Tapae, atacul din iarnă în Moesia, Adamclisi. Pacea din 102.</dd></div><div><dt>Podul</dt><dd>Drobeta, Apolodor din Damasc: 20 de pile de piatră, arce de lemn, circa 1 135 m.</dd></div><div><dt>105–106</dt><dd>Decebal încalcă pacea. În 106 cade Sarmizegetusa Regia, iar Decebal își ia viața.</dd></div><div><dt>Sursele</dt><dd>Cassius Dio și Columna lui Traian (113), ambele romane. Columna este propagandă.</dd></div><div><dt>După</dt><dd>Provincia Dacia (Banat, Oltenia, Transilvania), capitala Ulpia Traiana Sarmizegetusa, romanizare. Retragerea aureliană: 271–275.</dd></div></dl>
-</section>
-
-<section id="surse" class="src" aria-labelledby="src-h">
-  <header class="sec-head"><h2 id="src-h">Surse și credite</h2><p>Fiecare dată, nume și cifră de pe site a fost verificată în cel puțin două surse. Lista completă, cu nivelul de încredere, este în fișierul research.md.</p></header>
-  <ol class="src__list"><li><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/68*.html" target="_blank" rel="noopener">Cassius Dio, Istoria romană, cartea 68 (traducere Loeb, LacusCurtius)</a></li><li><a href="https://www.britannica.com/place/Dacia" target="_blank" rel="noopener">Encyclopaedia Britannica: Dacia</a></li><li><a href="https://www.britannica.com/biography/Burebista" target="_blank" rel="noopener">Encyclopaedia Britannica: Burebista</a></li><li><a href="https://www.britannica.com/biography/Aurelian" target="_blank" rel="noopener">Encyclopaedia Britannica: Aurelian</a></li><li><a href="https://www.britannica.com/topic/Trajans-Bridge" target="_blank" rel="noopener">Encyclopaedia Britannica: Trajan’s Bridge</a></li><li><a href="https://whc.unesco.org/en/list/906" target="_blank" rel="noopener">UNESCO: Cetățile dacice din Munții Orăștiei</a></li><li><a href="https://www.worldhistory.org/Decebalus/" target="_blank" rel="noopener">World History Encyclopedia: Decebalus</a></li><li><a href="https://www.worldhistory.org/article/1772/legions-of-the-dacian-wars/" target="_blank" rel="noopener">World History Encyclopedia: Legions of the Dacian Wars</a></li><li><a href="https://smarthistory.org/column-of-trajan/" target="_blank" rel="noopener">Smarthistory: Column of Trajan</a></li><li><a href="https://www.nationalgeographic.com/trajan-column/" target="_blank" rel="noopener">National Geographic: Trajan’s Column</a></li><li><a href="https://arts.st-andrews.ac.uk/trajans-column/" target="_blank" rel="noopener">University of St Andrews: Trajan’s Column project</a></li><li><a href="https://www.mnir.ro/istoria-unui-monument/" target="_blank" rel="noopener">Muzeul Național de Istorie a României: Copia Columnei lui Traian</a></li><li><a href="https://penelope.uchicago.edu/encyclopaedia_romana/imperialfora/trajan/apollodorus.html" target="_blank" rel="noopener">Encyclopaedia Romana (Univ. of Chicago): Apollodorus of Damascus</a></li><li><a href="https://structurae.net/en/structures/trajan-s-bridge" target="_blank" rel="noopener">Structurae: Trajan’s Bridge</a></li><li><a href="https://www.cambridge.org/core/journals/journal-of-roman-studies/article/captor-of-decebalus-a-new-inscription-from-philippi/B9D4549A499EC3627C2C3A9419DC6370" target="_blank" rel="noopener">M. Speidel, „The Captor of Decebalus”, Journal of Roman Studies (1970)</a></li><li><a href="https://mek.oszk.hu/03400/03407/html/10.html" target="_blank" rel="noopener">A. Mócsy, „The Dacian Kingdom”, în History of Transylvania</a></li><li><a href="https://www1.leiza.de/transformation/romania/civitates/textengl.htm" target="_blank" rel="noopener">LEIZA: Roman Towns in Dacia</a></li><li><a href="https://bmcr.brynmawr.edu/?p=38037" target="_blank" rel="noopener">Bryn Mawr Classical Review 2013.04.27 (coloniștii din Dacia)</a></li><li><a href="https://en.wikipedia.org/wiki/Trajan%27s_Dacian_Wars" target="_blank" rel="noopener">Wikipedia (EN): Trajan’s Dacian Wars — folosită doar ca sursă secundară</a></li></ol>
-  <h3>Imagini, fonturi și cod</h3>
-  <ul class="src__credits">
-    <li>Toate reliefurile sunt originale, sculptate în cod și luminate în browser (WebGL). Sunt inspirate de stilul Columnei lui Traian, dar nu copiază nicio scenă de pe ea și nu sunt fotografii.</li>
-    <li>Fonturi: Cormorant Garamond și Source Sans 3, licență SIL Open Font License.</li>
-    <li>Site-ul nu folosește nicio bibliotecă externă în browser.</li>
-    <li>Sunetul ambiental este generat în browser, nu este o înregistrare.</li>
-  </ul>
-</section></div>
-</main>
-
-<footer class="foot">
-  <p>Un proiect educațional pentru elevi. Textele sunt verificate în surse istorice; imaginile sunt originale.</p>
-  <p><a href="pagini/index.html">Enciclopedia</a> · <a href="#top">Înapoi la început</a></p>
-</footer>
-
-<script src="js/app.js"></script>
+  <footer class="subsol">
+    <p>Un proiect educațional pentru elevi. Textele sunt verificate în surse istorice; imaginile sunt originale.</p>
+    <p><a href="pagini/index.html">Enciclopedia</a> · <a href="#sus">Înapoi la început</a></p>
+  </footer>
+  <script src="js/intrebari.js"></script>
+  <script src="js/torta.js"></script>
+  <script src="js/lectie.js"></script>
+  <script src="js/test.js"></script>
+  <script src="js/clasament.js"></script>
+  <script src="js/sunet.js"></script>
 </body>
 </html>
