@@ -33,7 +33,3 @@ npm start
 ## Cum adaug o întrebare la test
 
 În `js/intrebari.js` copiez o întrebare și îi schimb textul. `corect` e numărul variantei bune, numărat de la 0. Dacă există deja rezultate salvate, trebuie șters folderul `data`, pentru că ele au fost făcute cu întrebările vechi.
-
-## Cum merge lumina de pe sculpturi
-
-Fiecare sculptură are două poze puse una peste alta: una luminată din stânga și una din dreapta. Poza de deasupra apare și dispare încet, cu o animație din `css/style.css` (`plimba-lumina`), așa că par să se miște și umbrele.
